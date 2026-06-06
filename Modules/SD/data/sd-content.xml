@@ -1,0 +1,91 @@
+<module>
+	<general>
+		<subtitle>راهنماي ثبت فاكتور نفت خام</subtitle>
+		<mainDescription>شسيلشسيلSAP</mainDescription>
+	</general>
+
+	<splashScreen>
+		<logo>⛽</logo>
+		<title>📋 ثبت قرارداد عرضه عمومی داخلی</title>
+		<description>شبیه‌ساز تعاملی فرآیند فروش فرآورده‌های نفتی در بورس کالا / انرژی ایران</description>
+		<features>✅ ۱۵ گام تخصصی | راهنمای هوشمند | تصاویر و فیلم | ذخیره خودکار | تمرین خودکار</features>
+		<creditLabel>🎯 تهیه‌کننده</creditLabel>
+		<creditOrg>واحد فناوری اطلاعات و ارتباطات</creditOrg>
+		<creditName> عليرضا جمشيدي </creditName>
+	</splashScreen>
+
+	<objective>
+		<text>آشنایی کامل با فرآیند ثبت قرارداد عرضه عمومی در بورس کالا و انرژی ایران (تراکنش VA41 در SAP)</text>
+	</objective>
+
+	<audience>
+		<item>كارشناسان واحد بازاريابي و فروش پالايشگاه</item>
+		<item>کاربران سامانه SAP در بخش فروش (SD Module)</item>
+		<item>کارآموزان و دانشجویان علاقه‌مند به فرآیندهای بورس کالا و انرژی</item>
+		<item>مسئولین ثبت قرارداد در بورس کالا/انرژی</item>
+	</audience>
+
+	<prerequisites>
+		<item>آشنایی اولیه با محیط SAP (اختیاری، اما مفید است)</item>
+		<item>آشنایی با مفاهیم پایه بورس کالا و انرژی ایران</item>
+		<item>مرورگر اینترنت (کروم، فایرفاکس، اج، سافاری)</item>
+	</prerequisites>
+
+	<structure>
+		<item>
+			<strong>شبیه‌ساز تعاملی:</strong> 15 گام عملی با قابلیت ورود اطلاعات و ذخیره خودکار
+		</item>
+		<item>
+			<strong>آموزش متنی و تصویری:</strong> همراه با عکس از محیط واقعی SAP و توضیحات تخصصی
+		</item>
+		<item>
+			<strong>فیلم آموزشی:</strong> نمونه ثبت قرارداد در محیط واقعی SAP
+		</item>
+		<item>
+			<strong>چک‌لیست نهایی:</strong> مرور تمام فیلدهای اجباری و نکات کلیدی
+		</item>
+		<item>
+			<strong>جمع‌بندی:</strong> خلاصه فعالیت‌ها و گام‌های بعدی
+		</item>
+	</structure>
+
+	<features>
+		<item>ذخیره خودکار اطلاعات در مرورگر</item>
+		<item>تمرین خودکار با داده‌های نمونه</item>
+		<item>راهنمای هوشمند برای هر فیلد</item>
+		<item>حالت شب/روز (Dark/Light mode)</item>
+		<item>قابلیت ذخیره و بارگذاری چند قرارداد</item>
+		<item>محاسبات خودکار قیمت (ZPR0، ZVAT، ZAVS)</item>
+	</features>
+
+	<timeEstimate>30 تا 60 دقیقه</timeEstimate>
+
+	<achievement>ثبت مستقل قرارداد، آشنایی با فیلدهای اجباری، محاسبات قیمت و مالیات</achievement>
+
+	<simulator>
+		<title>📌 گام‌های فرآیند فروش (۱۵ گام)</title>
+		<headerTitle>🔄 ثبت قرارداد عرضه عمومی (VA41)</headerTitle>
+		<headerSubtitle>💾 ذخیره خودکار</headerSubtitle>
+		<stepNames>
+			<item>ورود به VA41</item>
+			<item>اطلاعات پایه</item>
+			<item>طرفین قرارداد</item>
+			<item>فروش (تاریخ/ارز)</item>
+			<item>حمل و نقل</item>
+			<item>صدور فاکتور (Incoterms)</item>
+			<item>حسابداری</item>
+			<item>طرف حساب (Partner)</item>
+			<item>مرجع سفارش</item>
+			<item>الگوی قرارداد</item>
+			<item>کالا و مقدار</item>
+			<item>شرایط قیمت</item>
+			<item>اعتبارسنجی</item>
+			<item>تکمیل</item>
+			<item>ذخیره نهایی</item>
+		</stepNames>
+		<aiBoxTitle>🤖 راهنمای هوشمند فیلدها</aiBoxTitle>
+		<aiMessage>برای دریافت راهنمای هر فیلد، روی علامت (?) کنار آن کلیک کنید یا فیلد را فوکوس کنید.</aiMessage>
+		<summaryTitle>📊 خلاصه قرارداد</summaryTitle>
+		<contractsTitle>📄 قراردادهای ذخیره شده</contractsTitle>
+	</simulator>
+</module>

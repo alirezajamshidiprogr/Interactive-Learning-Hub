@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>مرکز آموزش SAP | ماژول‌های تخصصی</title>
+    <!-- Font Awesome 6 (آیکون‌های حرفه‌ای) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- فونت وزیر (وزیرمتن) برای زیبایی فارسی -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #0b2b40 0%, #1a4a6f 100%);
+            color: #f0f9ff;
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        /* ظاهر کلی کانتینر */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* هدر اصلی */
+        .hero {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            padding: 1rem 0;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #FFE6B0, #FFB347);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #d4eaff;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+
+        .badge-sap {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(5px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            border: 1px solid rgba(255,184,74,0.5);
+        }
+
+        /* grid کارت‌ها */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        /* کارت هر ماژول */
+        .module-card {
+            background: rgba(15, 35, 55, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            border: 1px solid rgba(255, 200, 100, 0.3);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.4);
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        /* لینک بودن کارت (برای کلیک) */
+        a.module-card {
+            text-decoration: none;
+        }
+
+        .module-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            background: rgba(25, 60, 90, 0.9);
+            border-color: #ffb347;
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.5);
+        }
+
+        /* آیکون گرد */
+        .icon-wrapper {
+            background: linear-gradient(145deg, #ffb347, #ff8c1a);
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 1.3rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 8px 14px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .module-card:hover .icon-wrapper {
+            transform: scale(1.05);
+            background: linear-gradient(145deg, #ffc46b, #ff9f33);
+        }
+
+        .icon-wrapper i {
+            font-size: 3rem;
+            color: #1e2f3f;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+        }
+
+        .module-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            color: #fff3e0;
+        }
+
+        .module-sub {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #bbd4f0;
+            margin-bottom: 1rem;
+            border-top: 1px dashed rgba(255,180,80,0.4);
+            display: inline-block;
+            padding-top: 0.3rem;
+        }
+
+        .module-desc {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #e0edf9;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .click-hint {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            background: rgba(255,255,210,0.2);
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .module-card:hover .click-hint {
+            background: #ffb347;
+            color: #1e2f3f;
+            font-weight: bold;
+        }
+
+        /* فوتر و اخطار */
+        .footer-note {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,215,150,0.3);
+            font-size: 0.85rem;
+            color: #cbe5fe;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .module-title {
+                font-size: 1.6rem;
+            }
+            .modules-grid {
+                gap: 1.2rem;
+            }
+        }
+
+        /* انیمیشن خفیف ورود */
+        .module-card {
+            animation: fadeInUp 0.6s ease backwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* رنگ متفاوت آیکون هر ماژول با کمی جذابیت (همگی طلایی-نارنجی اما یکسان) */
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <h1>آموزش ماژول هاي SAP</h1>
+        <p>جامع‌ترین دوره‌های ماژول‌های مالی، لجستیک، منابع انسانی و فنی</p>
+        <div class="badge-sap">
+            <i class="fas fa-graduation-cap"></i> ۹ ماژول کلیدی | به‌روز با S/4HANA
+        </div>
+    </div>
+
+    <div class="modules-grid">
+        <!-- 1. ماژول SD -->
+        <a href="Modules/SD/SD_Leart_Topics.html" class="module-card" data-module="SD">
+            <div class="icon-wrapper">
+                <i class="fas fa-truck-fast"></i>
+            </div>
+            <div class="module-title">SD</div>
+            <div class="module-sub">Sales & Distribution</div>
+            <div class="module-desc">فروش، توزیع، قیمت‌گذاری و حمل و نقل</div>
+            <span class="click-hint"><i class="fas fa-arrow-left"></i> کلیک و ورود به دوره</span>
+        </a>
+
+        <!-- 2. ماژول FI -->
+        <a href="#" class="module-card" data-module="FI">
+            <div class="icon-wrapper">
+                <i class="fas fa-landmark"></i>
+            </div>
+            <div class="module-title">FI</div>
+            <div class="module-sub">Financial Accounting</div>
+            <div class="module-desc">دفتر کل، حساب‌های دریافتنی/پرداختنی، دارایی‌ها</div>
+            <span class="click-hint"><i class="fas fa-arrow-left"></i> کلیک و ورود به دوره</span>
+        </a>
+
+        <!-- 3. ماژول CO -->
+        <a href="#" class="module-card" data-module="CO">
+            <div class="icon-wrapper">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="module-title">CO</div>
+            <div class="module-sub">Controlling</div>
+            <div class="module-desc">هزینه‌یابی، مراکز هزینه، سودآوری</div>
+            <span class="click-hint"><i class="fas fa-arrow-left"></i> کلیک و ورود به دوره</span>
+        </a>
+
+        <!-- 4. ماژول PP -->
+        <a href="#" class="module-card" data-module="PP">
+            <div class="icon-wrapper">
+                <i class="fas fa-industry"></i>
+            </div>
+            <div class="module-title">PP</div>
+            <div class="module-sub">Production Planning</div>
+            <div class="module-desc">برنامه‌ریزی تولید، MRP، دستورات تولید</div>
+            <span class="click-hint"><i class="fas fa-arrow-left"></i> کلیک و ورود به دوره</span>
+        </a>
+
+        <!-- 5. ماژول MM -->
+        <a href="#" class="module-card" data-module="MM">
+            <div class="icon-wrapper">
+                <i class="fas fa-boxes"></i>
+            </div>
+            <div class="module-title">MM</div>
+            <div class="module-sub">Materials Management</div>
+            <div class="module-desc">خرید، مدیریت انبار، کالا و ارزیابی</div>
+            <span class="click-hint"><i class="fas fa-arrow-left"></i> کلیک و ورود به دوره</span>
+        </a>
+
+        <!-- 6. ماژول HCM -->
+        <a href="#" class="module-card" data-module="HCM">
+            <div class="icon-wrapper">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="module-title">HCM</div>
+            <div class="module-sub">Human Capital Management</div>
+            <div class="module-desc">منابع انسانی، حقوق و دستمزد، استخدام</div>
+            <span class="click-hint"><i class="fas fa-arrow-left"></i> کلیک و ورود به دوره</span>
+        </a>
+
+        <!-- 7. ماژول EHS -->
+        <a href="#" class="module-card" data-module="EHS">
+            <div class="icon-wrapper">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="module-title">EHS</div>
+            <div class="module-sub">Environment, Health & Safety</div>
+            <div class="module-desc">ایمنی، بهداشت، محیط زیست و انطباق</div>
+            <span class="click-hint"><i class="fas fa-arrow-left"></i> کلیک و ورود به دوره</span>
+        </a>
+
+        <!-- 8. ماژول QM -->
+        <a href="#" class="module-card" data-module="QM">
+            <div class="icon-wrapper">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <div class="module-title">QM</div>
+            <div class="module-sub">Quality Management</div>
+            <div class="module-desc">کنترل کیفیت، بازرسی، گواهی‌ها</div>
+            <span class="click-hint"><i class="fas fa-arrow-left"></i> کلیک و ورود به دوره</span>
+        </a>
+
+        <!-- 9. ماژول DMS -->
+        <a href="#" class="module-card" data-module="DMS">
+            <div class="icon-wrapper">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <div class="module-title">DMS</div>
+            <div class="module-sub">Document Management System</div>
+            <div class="module-desc">مدیریت اسناد، بایگانی و نسخه‌بندی</div>
+            <span class="click-hint"><i class="fas fa-arrow-left"></i> کلیک و ورود به دوره</span>
+        </a>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-info-circle"></i> طراحی تعاملی : برای دسترسی به جزئیات هر ماژول، روی کارت مورد نظر کلیک کنید.
+        <br>
+        <span style="font-size:0.75rem;">🔗 مسیر فعلی: پرانتز # - بعداً لینک صفحات SD.html یا FI.html را جایگزین نمایید</span>
+    </div>
+</div>
+
+<!-- یک اسکریپت ساده برای کلیک و پیام (اختیاری) -->
+<script>
+  
+    
+</script>
+</body>
+</html>

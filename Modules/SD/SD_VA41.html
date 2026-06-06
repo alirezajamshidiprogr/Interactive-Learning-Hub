@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>شبیه‌ساز ثبت قرارداد عرضه عمومی | بورس کالا و انرژی ایران</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/sd.css">
+</head>
+<body>
+    <div class="app-container">
+        <div id="splashScreen" class="splash-overlay">
+            <div class="splash-card">
+                <div class="splash-logo"></div>
+                <h2></h2>
+                <p></p>
+                <p></p>
+                <div class="splash-credit-box">
+                    <div class="splash-credit-label"></div>
+                    <div class="splash-credit-org"></div>
+                    <div class="splash-hidden-name"></div>
+                </div>
+                <button class="btn-start" id="startSimulatorDirectBtn">شروع شبیه‌ساز</button>
+            </div>
+        </div>
+
+        <div class="main-header" id="mainHeader" style="display: none;">
+            <div id="logo-area" class="logo-area">
+                <div class="logo-icon"></div>
+                <div>
+                    <h1></h1>
+                    <p></p>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="soft-blink-container">
+                    <span class="soft-dot">⬤</span>
+                    <span class="soft-dot">⬤</span>
+                    <span class="soft-dot">⬤</span>
+                    <span class="dev-text">واحد توسعه نرم‌افزار</span>
+                    <span class="soft-dot">⬤</span>
+                    <span class="soft-dot">⬤</span>
+                    <span class="soft-dot">⬤</span>
+                </div>
+            </div>
+            <div class="header-tools">
+                <div class="progress-badge">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span id="circularPercent">0%</span>
+                </div>
+                <button id="darkModeToggle" class="dark-mode-toggle">🌙</button>
+                <button class="icon-btn" id="helpBtn"><i class="bi bi-question-lg"></i></button>
+            </div>
+        </div>
+
+        <div class="tabs-wrapper" style="display: none;" id="tabsWrapper">
+            <button class="tab-btn" data-section="intro-section">📖 مقدمه</button>
+            <button class="tab-btn active" data-section="simulator-section">🎮 شبیه‌ساز تعاملی</button>
+            <button class="tab-btn" data-section="textual-section">📘 آموزش متنی تصویری</button>
+            <button class="tab-btn" data-section="video-section">🎬 فیلم آموزشی</button>
+            <button class="tab-btn" data-section="checklist-section">📋 چک‌لیست</button>
+            <button class="tab-btn" data-section="outro-section">🏁 جمع‌بندی</button>
+        </div>
+
+        <div id="intro-section" class="section-content">
+            <div class="intro-header">
+                <div class="intro-icon"><span>📖</span></div>
+                <div class="intro-title">
+                    <h2>مقدمه</h2>
+                    <p id="moduleSubtitle"></p>
+                </div>
+            </div>
+            <div class="objective-box">
+                <p id="objectiveText"></p>
+            </div>
+            <p id="mainDescription"></p>
+            <div class="two-columns">
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <span>👥</span>
+                        <h3>مخاطب هدف</h3>
+                    </div>
+                    <ul id="audienceList"></ul>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <span>📚</span>
+                        <h3>پیش‌نیازها</h3>
+                    </div>
+                    <ul id="prerequisitesList"></ul>
+                </div>
+            </div>
+            <div>
+                <div class="info-card-header">
+                    <span>🗂️</span>
+                    <h3>ساختار اصلي فایل</h3>
+                </div>
+                <ul id="structureList"></ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-header">
+                    <span>✨</span>
+                    <h3>ویژگی‌های خاص فایل</h3>
+                </div>
+                <div id="featuresGrid"></div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span>⏱️ زمان تقریبی</span>
+                    <p id="timeValue"></p>
+                </div>
+                <div class="stat-box">
+                    <span>🏆 دستاورد نهایی</span>
+                    <p id="achievementValue"></p>
+                </div>
+            </div>
+            <div class="start-note">
+                <span>💡 نکته شروع:</span>
+                <span> برای شروع، روی تب «شبیه‌ساز تعاملی» کلیک کنید.</span>
+            </div>
+        </div>
+
+        <div id="simulator-section" class="section-content">
+            <div class="sim-layout" id="sim-layout"></div>
+        </div>
+
+        <div id="textual-section" class="section-content">
+            <div class="textual-container">
+                <div class="textual-sidebar" id="textualSidebar">
+                    <h3>📖 فهرست مراحل (۱۵ گام)</h3>
+                    <div id="sidebarStepsList"></div>
+                </div>
+                <div class="textual-main" id="textualMain">
+                    <h2 id="textualTitle">مرحله ۱: ورود به تراکنش VA41</h2>
+                    <div class="textual-image" id="textualImageContainer">
+                        <img id="textualImage" src="" alt="تصویر مرحله">
+                        <div id="textualImageErrorMsg" class="img-error-msg" style="display:none;"></div>
+                    </div>
+                    <div class="textual-description" id="textualDesc"></div>
+                    <div class="textual-tips" id="textualTips"></div>
+                    <div class="nav-buttons">
+                        <button class="btn-wiz btn-wiz-prev" id="textualPrevBtn">▶ مرحله قبل</button>
+                        <button class="btn-wiz btn-wiz-next" id="textualNextBtn">مرحله بعد ◀</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="video-section" class="section-content">
+            <div class="youtube-like-container">
+                <!-- بخش اصلی ویدیو -->
+                <div class="video-main">
+                    <div class="video-player-wrapper">
+                        <video id="trainingVideo" class="video-player" controls preload="metadata">
+                            <source src="images/film.mp4" type="video/mp4">
+                            مرورگر شما پشتیبانی نمی‌کند.
+                        </video>
+                    </div>
+
+                    <div class="video-info">
+                        <h3 id="videoTitle">ثبت قرارداد عرضه عمومی در SAP (VA41)</h3>
+                        <div class="video-stats">
+                            <span id="viewCount"><i class="bi bi-eye"></i> ۱,۲۴۵ بازدید</span>
+                            <span id="uploadDate"><i class="bi bi-calendar"></i> ۱۵ دی ۱۴۰۳</span>
+                        </div>
+                        <div class="video-actions">
+                            <button class="video-btn like-btn" id="likeBtn">
+                                <i class="bi bi-hand-thumbs-up"></i> <span id="likeCount">۱۲۸</span>
+                            </button>
+                            <button class="video-btn dislike-btn" id="dislikeBtn">
+                                <i class="bi bi-hand-thumbs-down"></i> <span id="dislikeCount">۱۲</span>
+                            </button>
+                            <button class="video-btn share-btn" id="shareBtn">
+                                <i class="bi bi-share"></i> اشتراک‌گذاری
+                            </button>
+                            <button class="video-btn download-btn" id="downloadVideoBtn">
+                                <i class="bi bi-download"></i> دانلود
+                            </button>
+                        </div>
+                        <div class="video-description">
+                            <p id="videoDesc">در این ویدیو با فرآیند کامل ثبت قرارداد عرضه عمومی در بورس کالا و انرژی ایران با استفاده از تراکنش VA41 در SAP آشنا می‌شوید.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بخش ویدیوهای مرتبط (پیشنهادی) -->
+                <div class="video-sidebar">
+                    <div class="related-header">
+                        <h4><i class="bi bi-collection-play"></i> ویدیوهای مرتبط</h4>
+                    </div>
+                    <div class="related-list" id="relatedVideosList">
+                        <!-- ویدیوهای مرتبط به صورت داینامیک اضافه می‌شوند -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="checklist-section" class="section-content"></div>
+
+        <div id="outro-section" class="section-content">
+            <h2>🏁 جمع‌بندی</h2>
+            <p>پس از ثبت موفق، شماره سند را یادداشت کنید. برای تغییر از VA42 و برای فاکتور از VF01 استفاده کنید.</p>
+            <div class="success-box">تبریک! فرآیند را با موفقیت فرا گرفتید.</div>
+        </div>
+
+        <footer style="display: none;" id="footer">🔥 نسخه نهایی کامل و دقیق | اعتبارسنجی کامل | فیلدهای اجباری | ارز پویا | ZAVS بر اساس ZLOD+ZZLC | تمرین خودکار | راهنماهای هوشمند | قابلیت اسکرول و تب خودکار | ماندگاری قراردادها | نوار پیشرفت گام‌ها</footer>
+    </div>
+
+    <!-- ✅ XML داده‌ها - باید قبل از اسکریپتی که ازش استفاده میکنه بیاد -->
+    <script type="text/xml" id="moduleXmlData">
+                                        <module>
+                            <general>
+                                <subtitle>راهنماي ثبت فاكتور نفت خام</subtitle>
+                                <mainDescription>شسيلشسيلSAP</mainDescription>
+                            </general>
+
+                            <splashScreen>
+                                <logo>⛽</logo>
+                                <title>📋 ثبت قرارداد عرضه عمومی داخلی</title>
+                                <description>شبیه‌ساز تعاملی فرآیند فروش فرآورده‌های نفتی در بورس کالا / انرژی ایران</description>
+                                <features>✅ ۱۵ گام تخصصی | راهنمای هوشمند | تصاویر و فیلم | ذخیره خودکار | تمرین خودکار</features>
+                                <creditLabel>🎯 تهیه‌کننده</creditLabel>
+                                <creditOrg>واحد فناوری اطلاعات و ارتباطات</creditOrg>
+                                <creditName> عليرضا جمشيدي </creditName>
+                            </splashScreen>
+
+                        <logoArea>
+                    <icon>⛽</icon>
+                    <title>شبیه‌ساز ثبت قرارداد عرضه عمومی</title>
+                    <subtitle>بورس کالا / انرژی ایران | ۱۵ گام حرفه‌ای</subtitle>
+                </logoArea>
+
+                            <objective>
+                                <text>آشنایی کامل با فرآیند ثبت قرارداد عرضه عمومی در بورس کالا و انرژی ایران (تراکنش VA41 در SAP)</text>
+                            </objective>
+
+                            <audience>
+                                <item>كارشناسان واحد بازاريابي و فروش پالايشگاه</item>
+                                <item>کاربران سامانه SAP در بخش فروش (SD Module)</item>
+                                <item>کارآموزان و دانشجویان علاقه‌مند به فرآیندهای بورس کالا و انرژی</item>
+                                <item>مسئولین ثبت قرارداد در بورس کالا/انرژی</item>
+                            </audience>
+
+                            <prerequisites>
+                                <item>آشنایی اولیه با محیط SAP (اختیاری، اما مفید است)</item>
+                                <item>آشنایی با مفاهیم پایه بورس کالا و انرژی ایران</item>
+                                <item>مرورگر اینترنت (کروم، فایرفاکس، اج، سافاری)</item>
+                            </prerequisites>
+
+                            <structure>
+                                <item>
+                                    <strong>شبیه‌ساز تعاملی:</strong> 15 گام عملی با قابلیت ورود اطلاعات و ذخیره خودکار
+                                </item>
+                                <item>
+                                    <strong>آموزش متنی و تصویری:</strong> همراه با عکس از محیط واقعی SAP و توضیحات تخصصی
+                                </item>
+                                <item>
+                                    <strong>فیلم آموزشی:</strong> نمونه ثبت قرارداد در محیط واقعی SAP
+                                </item>
+                                <item>
+                                    <strong>چک‌لیست نهایی:</strong> مرور تمام فیلدهای اجباری و نکات کلیدی
+                                </item>
+                                <item>
+                                    <strong>جمع‌بندی:</strong> خلاصه فعالیت‌ها و گام‌های بعدی
+                                </item>
+                            </structure>
+
+                            <features>
+                                <item>ذخیره خودکار اطلاعات در مرورگر</item>
+                                <item>تمرین خودکار با داده‌های نمونه</item>
+                                <item>راهنمای هوشمند برای هر فیلد</item>
+                                <item>حالت شب/روز (Dark/Light mode)</item>
+                                <item>قابلیت ذخیره و بارگذاری چند قرارداد</item>
+                                <item>محاسبات خودکار قیمت (ZPR0، ZVAT، ZAVS)</item>
+                            </features>
+
+                            <timeEstimate>30 تا 60 دقیقه</timeEstimate>
+
+                            <achievement>ثبت مستقل قرارداد، آشنایی با فیلدهای اجباری، محاسبات قیمت و مالیات</achievement>
+
+                            <simulator>
+                                <title>📌 گام‌های فرآیند فروش (۱۵ گام)</title>
+                                <headerTitle>🔄 ثبت قرارداد عرضه عمومی (VA41)</headerTitle>
+                                <headerSubtitle>💾 ذخیره خودکار</headerSubtitle>
+                                <stepNames>
+                                    <item> تست يك </item>
+                                    <item>اطلاعات پایه</item>
+                                    <item>طرفین قرارداد</item>
+                                    <item>فروش (تاریخ/ارز)</item>
+                                    <item>حمل و نقل</item>
+                                    <item>صدور فاکتور (Incoterms)</item>
+                                    <item>حسابداری</item>
+                                    <item>طرف حساب (Partner)</item>
+                                    <item>مرجع سفارش</item>
+                                    <item>الگوی قرارداد</item>
+                                    <item>کالا و مقدار</item>
+                                    <item>شرایط قیمت</item>
+                                    <item>اعتبارسنجی</item>
+                                    <item>تکمیل</item>
+                                    <item>ذخیره نهایی</item>
+                                </stepNames>
+                                <aiBoxTitle>🤖 راهنمای هوشمند فیلدها</aiBoxTitle>
+                                <aiMessage>برای دریافت راهنمای هر فیلد، روی علامت (?) کنار آن کلیک کنید یا فیلد را فوکوس کنید.</aiMessage>
+                                <summaryTitle>📊 خلاصه قرارداد</summaryTitle>
+                                <contractsTitle>📄 قراردادهای ذخیره شده</contractsTitle>
+                            </simulator>
+                <checklist>
+
+
+            <title>📋 چک‌لیست نهایی</title>
+            <items>
+                <item> ورود به VA41</item>
+                <item> اطلاعات پایه (سازمان فروش، کانال، بخش، دفتر فروش، گروه فروش اختیاری)</item>
+                <item> طرفین قرارداد (Cust. reference اجباری)</item>
+                <item> تاریخ و ارز (Valid From و Valid To و Price List Type اجباری)</item>
+                <item> حمل و نقل (هر دو اجباری)</item>
+                <item> شرایط پرداخت (اجباری)</item>
+                <item> روش پرداخت و گروه حسابداری (هر دو اجباری)</item>
+                <item>کارگزار فروش (اختیاری)</item>
+                <item>Purchase Order Type و Your Reference (اجباری)</item>
+                <item>الگوی قرارداد ZSD009 (اجباری)</item>
+                <item>کالا و مقدار (اجباری)</item>
+                <item> شرایط قیمت (ZPR0 اجباری، ZVAT پیش‌فرض 10%)</item>
+                <item> اعتبارسنجی</item>
+                <item> تکمیل</item>
+                <item> ذخیره نهایی</item>
+            </items>
+        </checklist>
+
+                        </module>
+    </script>
+
+    <script src="js/content-loader.js"></script>
+    <script src="js/sd.js"></script>
+
+</body>
+</html>

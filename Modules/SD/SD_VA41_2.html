@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>شبیه‌ساز ثبت قرارداد عرضه عمومی | بورس کالا و انرژی ایران</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/sd.css">
+    <!-- استایل اضافی فقط برای بهبود video-section (بدون تغییر در چیدمان کلی) -->
+    <style>
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tag {
+            background: rgba(255,180,71,0.2);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #ffd966;
+        }
+
+        .related-links {
+            margin: 1rem 0;
+        }
+
+        .related-link {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-left: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+            .related-link:hover {
+                background: #ffb347;
+                color: #1e2f3f;
+            }
+
+        .related-item {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div id="splashScreen" class="splash-overlay">
+            <div class="splash-card">
+                <div class="splash-logo"></div>
+                <h2></h2>
+                <p></p>
+                <p></p>
+                <div class="splash-credit-box">
+                    <div class="splash-credit-label"></div>
+                    <div class="splash-credit-org"></div>
+                    <div class="splash-hidden-name"></div>
+                </div>
+                <button class="btn-start" id="startSimulatorDirectBtn">شروع شبیه‌ساز</button>
+            </div>
+        </div>
+
+        <div class="main-header" id="mainHeader" style="display: none;">
+            <div id="logo-area" class="logo-area">
+                <div class="logo-icon"></div>
+                <div>
+                    <h1></h1>
+                    <p></p>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="soft-blink-container">
+                    <span class="soft-dot">⬤</span>
+                    <span class="soft-dot">⬤</span>
+                    <span class="soft-dot">⬤</span>
+                    <span class="dev-text">واحد توسعه نرم‌افزار</span>
+                    <span class="soft-dot">⬤</span>
+                    <span class="soft-dot">⬤</span>
+                    <span class="soft-dot">⬤</span>
+                </div>
+            </div>
+            <div class="header-tools">
+            
+            </div>
+        </div>
+
+
+
+        <div class="tabs-wrapper" id="tabsWrapper" style="display: none;">
+            <button class="tab-btn" data-section="intro-section">📖 مقدمه</button>
+            <button class="tab-btn active" data-section="textual-section">📘 آموزش متنی تصویری</button>
+            <button class="tab-btn" data-section="video-section">🎬 فیلم آموزشی</button>
+            <button class="tab-btn" data-section="checklist-section">📋 چک‌لیست</button>
+            <button class="tab-btn" data-section="attachments-section">📎 پیوست‌ها</button>  <!-- تب جدید -->
+            <button class="tab-btn" data-section="outro-section">🏁 جمع‌بندی</button>
+        </div>
+
+
+        <div id="intro-section" class="section-content">
+            <!-- محتوای مقدمه بدون تغییر -->
+            <div class="intro-header">
+                <div class="intro-icon"><span>📖</span></div>
+                <div class="intro-title">
+                    <h2>مقدمه</h2>
+                    <p id="moduleSubtitle"></p>
+                </div>
+            </div>
+            <div class="objective-box">
+                <p id="objectiveText"></p>
+            </div>
+            <p id="mainDescription"></p>
+            <div class="two-columns">
+                <div class="info-card">
+                    <div class="info-card-header"><span>👥</span><h3>مخاطب هدف</h3></div>
+                    <ul id="audienceList"></ul>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header"><span>📚</span><h3>پیش‌نیازها</h3></div>
+                    <ul id="prerequisitesList"></ul>
+                </div>
+            </div>
+            <div>
+                <div class="info-card-header"><span>🗂️</span><h3>ساختار اصلي فایل</h3></div>
+                <ul id="structureList"></ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-header"><span>✨</span><h3>ویژگی‌های خاص فایل</h3></div>
+                <div id="featuresGrid"></div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-box"><span>⏱️ زمان تقریبی</span><p id="timeValue"></p></div>
+                <div class="stat-box"><span>🏆 دستاورد نهایی</span><p id="achievementValue"></p></div>
+            </div>
+            <div class="start-note"><span>💡 نکته شروع:</span><span> برای شروع، روی تب «شبیه‌ساز تعاملی» کلیک کنید.</span></div>
+        </div>
+
+        <div id="simulator-section" class="section-content">
+            <div class="sim-layout" id="sim-layout"></div>
+        </div>
+
+        <div id="textual-section" class="section-content">
+            <div class="textual-container">
+                <div class="textual-sidebar" id="textualSidebar"><h3>📖 فهرست مراحل (۱۵ گام)</h3><div id="sidebarStepsList"></div></div>
+                <div class="textual-main" id="textualMain">
+                    <h2 id="textualTitle">مرحله ۱: ورود به تراکنش VA41</h2>
+                    <div class="textual-image" id="textualImageContainer"><img id="textualImage" src="" alt="تصویر مرحله"><div id="textualImageErrorMsg" class="img-error-msg" style="display:none;"></div></div>
+                    <div class="textual-description" id="textualDesc"></div>
+                    <div class="textual-tips" id="textualTips"></div>
+                    <div class="nav-buttons"><button class="btn-wiz btn-wiz-prev" id="textualPrevBtn">▶ مرحله قبل</button><button class="btn-wiz btn-wiz-next" id="textualNextBtn">مرحله بعد ◀</button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش ویدیو باید این ساختار را داشته باشد -->
+        <div id="video-section" class="section-content">
+            <div class="youtube-like-container" id="videoContainer">
+                <div class="video-main">
+                    <div class="video-player-wrapper">
+                        <video id="trainingVideo" class="video-player" controls preload="metadata">
+                            <source src="" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <h3 id="videoTitle"></h3>
+                        <div class="video-actions">
+                            <button class="video-btn download-btn" id="downloadVideoBtn">
+                                <i class="bi bi-download"></i> دانلود
+                            </button>
+                        </div>
+                        <div class="related-links" id="relatedLinks"></div>
+                        <div class="video-description">
+                            <p id="videoDesc"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-sidebar">
+                    <div class="related-header"><h4>ویدیوهای مرتبط</h4></div>
+                    <div class="related-list" id="relatedVideosList"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="checklist-section" class="section-content"></div>
+
+        <!-- ========== بخش پیوست‌ها (قبل از جمع‌بندی) ========== -->
+        <div id="attachments-section" class="section-content">
+            <h2><i class="bi bi-paperclip"></i> پیوست‌ها و فایل‌های مرتبط</h2>
+            <div class="attachments-container" id="attachmentsContainer">
+                <!-- پیوست‌ها از XML لود می‌شوند -->
+            </div>
+        </div>
+
+
+        <div id="outro-section" class="section-content">
+            <!-- محتوا از XML لود می‌شود -->
+        </div>
+
+        <footer style="display: none;" id="footer">🔥 نسخه نهایی کامل و دقیق | اعتبارسنجی کامل | فیلدهای اجباری | ارز پویا | ZAVS بر اساس ZLOD+ZZLC | تمرین خودکار | راهنماهای هوشمند | قابلیت اسکرول و تب خودکار | ماندگاری قراردادها | نوار پیشرفت گام‌ها</footer>
+    </div>
+
+    <!-- XML داده‌ها (بدون تغییر) -->
+    <script type="text/xml" id="moduleXmlData">
+                                                   <module>
+                                    <general>
+                                        <subtitle>راهنماي ثبت فاكتور نفت خام</subtitle>
+                                        <mainDescription>شسيلشسيلSAP</mainDescription>
+                                    </general>
+
+                                    <splashScreen>
+                                        <logo>⛽</logo>
+                                        <title>📋 ثبت قرارداد عرضه عمومی داخلی</title>
+                                        <description>شبیه‌ساز تعاملی فرآیند فروش فرآورده‌های نفتی در بورس کالا / انرژی ایران</description>
+                                        <features>✅ ۱۵ گام تخصصی | راهنمای هوشمند | تصاویر و فیلم | ذخیره خودکار | تمرین خودکار</features>
+                                        <creditLabel>🎯 تهیه‌کننده</creditLabel>
+                                        <creditOrg>واحد فناوری اطلاعات و ارتباطات</creditOrg>
+                                        <creditName> عليرضا جمشيدي </creditName>
+                                    </splashScreen>
+
+                                    <logoArea>
+                                        <icon>⛽</icon>
+                                        <title>شبیه‌ساز ثبت قرارداد عرضه عمومی</title>
+                                        <subtitle>بورس کالا / انرژی ایران | ۱۵ گام حرفه‌ای</subtitle>
+                                    </logoArea>
+
+                                    <objective>
+                                        <text>آشنایی کامل با فرآیند ثبت قرارداد عرضه عمومی در بورس کالا و انرژی ایران (تراکنش VA41 در SAP)</text>
+                                    </objective>
+
+                                    <audience>
+                                        <item>كارشناسان واحد بازاريابي و فروش پالايشگاه</item>
+                                        <item>کاربران سامانه SAP در بخش فروش (SD Module)</item>
+                                        <item>کارآموزان و دانشجویان علاقه‌مند به فرآیندهای بورس کالا و انرژی</item>
+                                        <item>مسئولین ثبت قرارداد در بورس کالا/انرژی</item>
+                                    </audience>
+
+                                    <prerequisites>
+                                        <item>آشنایی اولیه با محیط SAP (اختیاری، اما مفید است)</item>
+                                        <item>آشنایی با مفاهیم پایه بورس کالا و انرژی ایران</item>
+                                        <item>مرورگر اینترنت (کروم، فایرفاکس، اج، سافاری)</item>
+                                    </prerequisites>
+
+                                    <structure>
+                                        <item><strong>شبیه‌ساز تعاملی:</strong> 15 گام عملی با قابلیت ورود اطلاعات و ذخیره خودکار</item>
+                                        <item><strong>آموزش متنی و تصویری:</strong> همراه با عکس از محیط واقعی SAP و توضیحات تخصصی</item>
+                                        <item><strong>فیلم آموزشی:</strong> نمونه ثبت قرارداد در محیط واقعی SAP</item>
+                                        <item><strong>چک‌لیست نهایی:</strong> مرور تمام فیلدهای اجباری و نکات کلیدی</item>
+                                        <item><strong>جمع‌بندی:</strong> خلاصه فعالیت‌ها و گام‌های بعدی</item>
+                                    </structure>
+
+                                    <features>
+                                        <item>ذخیره خودکار اطلاعات در مرورگر</item>
+                                        <item>تمرین خودکار با داده‌های نمونه</item>
+                                        <item>راهنمای هوشمند برای هر فیلد</item>
+                                        <item>حالت شب/روز (Dark/Light mode)</item>
+                                        <item>قابلیت ذخیره و بارگذاری چند قرارداد</item>
+                                        <item>محاسبات خودکار قیمت (ZPR0، ZVAT، ZAVS)</item>
+                                    </features>
+
+                                    <timeEstimate>30 تا 60 دقیقه</timeEstimate>
+                                    <achievement>ثبت مستقل قرارداد، آشنایی با فیلدهای اجباری، محاسبات قیمت و مالیات</achievement>
+
+                                  <simulator>
+                                <title>📌 گام‌های فرآیند فروش (۱۵ گام)</title>
+                                <headerTitle>🔄 ثبت قرارداد عرضه عمومی (VA41)</headerTitle>
+                                <headerSubtitle>💾 ذخیره خودکار</headerSubtitle>
+                                <stepNames>
+                                    <item>تست يك</item>
+                                    <item>اطلاعات پایه</item>
+                                    <item>طرفین قرارداد</item>
+                                    <item>فروش (تاریخ/ارز)</item>
+                                    <item>حمل و نقل</item>
+                                    <item>صدور فاکتور (Incoterms)</item>
+                                    <item>حسابداری</item>
+                                    <item>طرف حساب (Partner)</item>
+                                    <item>مرجع سفارش</item>
+                                    <item>الگوی قرارداد</item>
+                                    <item>کالا و مقدار</item>
+                                    <item>شرایط قیمت</item>
+                                    <item>اعتبارسنجی</item>
+                                    <item>تکمیل</item>
+                                    <item>ذخیره نهایی</item>
+                                </stepNames>
+
+                                <!-- ========== بخش گروه‌بندی گام‌ها ========== -->
+                                <stepGroups>
+                                    <group title="📌 اطلاعات اولیه" start="0" end="2"/>
+                                    <group title="🔹 جزئیات هدر قرارداد" start="3" end="9"/>
+                                    <group title="🔸 جزئیات آیتم" start="10" end="11"/>
+                                    <group title="✅ نهایی‌سازی" start="12" end="14"/>
+                                </stepGroups>
+
+                                <aiBoxTitle>🤖 راهنمای هوشمند فیلدها</aiBoxTitle>
+                                <aiMessage>برای دریافت راهنمای هر فیلد، روی علامت (?) کنار آن کلیک کنید یا فیلد را فوکوس کنید.</aiMessage>
+                                <summaryTitle>📊 خلاصه قرارداد</summaryTitle>
+                                <contractsTitle>📄 قراردادهای ذخیره شده</contractsTitle>
+                            </simulator>
+
+                                    <checklist>
+                                        <title>📋 چک‌لیست نهایی</title>
+                                        <items>
+                                            <item>ورود به VA41</item>
+                                            <item>اطلاعات پایه (سازمان فروش، کانال، بخش، دفتر فروش، گروه فروش اختیاری)</item>
+                                            <item>طرفین قرارداد (Cust. reference اجباری)</item>
+                                            <item>تاریخ و ارز (Valid From و Valid To و Price List Type اجباری)</item>
+                                            <item>حمل و نقل (هر دو اجباری)</item>
+                                            <item>شرایط پرداخت (اجباری)</item>
+                                            <item>روش پرداخت و گروه حسابداری (هر دو اجباری)</item>
+                                            <item>کارگزار فروش (اختیاری)</item>
+                                            <item>Purchase Order Type و Your Reference (اجباری)</item>
+                                            <item>الگوی قرارداد ZSD009 (اجباری)</item>
+                                            <item>کالا و مقدار (اجباری)</item>
+                                            <item>شرایط قیمت (ZPR0 اجباری، ZVAT پیش‌فرض 10%)</item>
+                                            <item>اعتبارسنجی</item>
+                                            <item>تکمیل</item>
+                                            <item>ذخیره نهایی</item>
+                                        </items>
+                                    </checklist>
+
+                                    <!-- ========== بخش stepDetails با tips برای هر گام ========== -->
+                                    <stepDetails>
+                                        <step number="1">
+                                            <title>تست يك</title>
+                                            <description>در این گام ابتدا وارد تراکنش VA41 شوید. کد تراکنش را در نوار فرمان وارد کرده و Enter بزنید. صفحه اصلی قرارداد ظاهر می‌شود.</description>
+                                            <tips>
+                                                <item>حتماً کد VA41 را به درستی وارد کنید.</item>
+                                                <item>پس از زدن Enter، منتظر بمانید تا صفحه بارگذاری شود.</item>
+                                                <item>اگر خطایی مشاهده کردید، دسترسی‌های خود را بررسی کنید.</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/1.png" caption="صفحه ورود به تراکنش VA41"/>
+                                                <image src="images/2.png" caption="وارد کردن کد VA41 در نوار فرمان"/>
+                                                <image src="images/3.png" caption="مرحله بعد از وارد کردن کد"/>
+                                            </images>
+                                        </step>
+                                        <step number="2">
+                                            <title>اطلاعات پایه</title>
+                                            <description>سازمان فروش (Sales Organization)، کانال توزیع (Distribution Channel)، بخش (Division)، دفتر فروش (Sales Office) و گروه فروش (Sales Group) را انتخاب کنید. دقت کنید فیلدهای اجباری با ستاره مشخص شده‌اند.</description>
+                                            <tips>
+                                                <item>سازمان فروش: 1000 - پالایشگاه نفت اصفهان</item>
+                                                <item>دفتر فروش: 1001 - دفتر مرکزی</item>
+                                                <item>نوع قرارداد حتماً باید 'عرضه عمومی' باشد</item>
+                                                <item>گروه فروش اختیاری است، در صورت نیاز می‌توانید انتخاب کنید</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step2_1.png" caption="تنظیمات اطلاعات پایه"/>
+                                                <image src="images/step2_2.png" caption="انتخاب سازمان فروش"/>
+                                            </images>
+                                        </step>
+                                        <step number="3">
+                                            <title>طرفین قرارداد</title>
+                                            <description>شماره مشتری (Sold-to party) و کارگزار فروش (Seller's Agent) را تعیین کنید. فیلد Cust. reference (مرجع مشتری) اجباری است.</description>
+                                            <tips>
+                                                <item>Sold-to و Ship-to معمولاً یکسان هستند</item>
+                                                <item>Cust. reference حتماً باید پر شود (شماره قرارداد بورس)</item>
+                                                <item>کارگزار فروش را بر اساس توافق انتخاب کنید</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step3_1.png" caption="انتخاب مشتری"/>
+                                                <image src="images/step3_2.png" caption="وارد کردن مرجع مشتری"/>
+                                            </images>
+                                        </step>
+                                        <step number="4">
+                                            <title>فروش (تاریخ/ارز)</title>
+                                            <description>تاریخ شروع اعتبار (Valid From) و پایان اعتبار (Valid To) قرارداد را مشخص کنید. ارز معامله (Currency) و نوع لیست قیمت (Price List Type) را انتخاب کنید (اجباری).</description>
+                                            <tips>
+                                                <item>تاریخ‌ها را به فرمت شمسی وارد کنید (1404/01/25)</item>
+                                                <item>Valid From و Valid To اجباری هستند</item>
+                                                <item>نوع لیست قیمت: 'انجمن صنفی' را انتخاب کنید</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step4_1.png" caption="تنظیم تاریخ و ارز"/>
+                                                <image src="images/step4_2.png" caption="انتخاب نوع لیست قیمت"/>
+                                            </images>
+                                        </step>
+                                        <step number="5">
+                                            <title>حمل و نقل</title>
+                                            <description>روش حمل (Shipping Conditions) و نقطه تحویل (Incoterms) را وارد کنید. هر دو فیلد اجباری هستند.</description>
+                                            <tips>
+                                                <item>روش حمل 'فله' برای فرآورده‌های نفتی مناسب است</item>
+                                                <item>Incoterms پیش‌فرض EXW (درب کارخانه)</item>
+                                                <item>هر دو فیلد برای ادامه فرآیند اجباری هستند</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step5_1.png" caption="انتخاب روش حمل"/>
+                                                <image src="images/step5_2.png" caption="تعریف Incoterms"/>
+                                            </images>
+                                        </step>
+                                        <step number="6">
+                                            <title>صدور فاکتور (Incoterms)</title>
+                                            <description>شرایط اینکوترمز (مانند FOB، CIF) را تعیین کنید. همچنین محدوده اعتبار اینکوترمز را مشخص نمایید.</description>
+                                            <tips>
+                                                <item>Incoterms محل تحویل کالا را مشخص می‌کند</item>
+                                                <item>محدوده اعتبار اینکوترمز باید با تاریخ قرارداد هماهنگ باشد</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step6_1.png" caption="انتخاب Incoterms"/>
+                                                <image src="images/step6_2.png" caption="محدوده اعتبار"/>
+                                            </images>
+                                        </step>
+                                        <step number="7">
+                                            <title>حسابداری</title>
+                                            <description>شرایط پرداخت (Payment Terms)، روش پرداخت (Payment Method) و گروه حسابداری (Account Assignment Group) را وارد کنید. هر سه فیلد اجباری هستند.</description>
+                                            <tips>
+                                                <item>شرایط پرداخت: معمولاً 'نقدی 5 روز'</item>
+                                                <item>روش پرداخت: 'پرداخت نقدی'</item>
+                                                <item>گروه حسابداری: '-' (خط تیره) برای بورس انرژی</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step7_1.png" caption="تنظیم شرایط پرداخت"/>
+                                                <image src="images/step7_2.png" caption="گروه حسابداری"/>
+                                            </images>
+                                        </step>
+                                        <step number="8">
+                                            <title>طرف حساب (Partner)</title>
+                                            <description>اطلاعات کارگزار فروش (Seller's Agent) و سایر طرف‌های مرتبط (مانند payer) را تکمیل کنید. این گام به ویژه برای معاملات بورس مهم است.</description>
+                                            <tips>
+                                                <item>کارگزار فروش را از لیست کارگزاران معتبر انتخاب کنید</item>
+                                                <item>این فیلد اختیاری است اما برای معاملات بورس توصیه می‌شود</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step8_1.png" caption="انتخاب کارگزار فروش"/>
+                                                <image src="images/step8_2.png" caption="تکمیل طرف‌های حساب"/>
+                                            </images>
+                                        </step>
+                                        <step number="9">
+                                            <title>مرجع سفارش</title>
+                                            <description>نوع سفارش خرید (Purchase Order Type) و مرجع شما (Your Reference) را وارد کنید. هر دو اجباری هستند و معمولاً از طرف مشتری تعیین می‌شوند.</description>
+                                            <tips>
+                                                <item>Purchase Order Type: '01 نقدی'</item>
+                                                <item>Your Reference: شماره سند سیستم موازی را وارد کنید</item>
+                                                <item>هر دو فیلد برای تکمیل فرآیند اجباری هستند</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step9_1.png" caption="نوع سفارش خرید"/>
+                                                <image src="images/step9_2.png" caption="مرجع سفارش مشتری"/>
+                                            </images>
+                                        </step>
+                                        <step number="10">
+                                            <title>الگوی قرارداد</title>
+                                            <description>الگوی قرارداد (Contract Profile) را انتخاب کنید. برای بورس کالا و انرژی معمولاً الگوی ZSD009 اجباری است.</description>
+                                            <tips>
+                                                <item>الگوی ZSD009 - الگوی استاندارد بورس را انتخاب کنید</item>
+                                                <item>پس از انتخاب الگو، با دکمه Back به صفحه اصلی برگردید</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step10_1.png" caption="انتخاب الگوی قرارداد"/>
+                                                <image src="images/step10_2.png" caption="الگوی ZSD009"/>
+                                            </images>
+                                        </step>
+                                        <step number="11">
+                                            <title>کالا و مقدار</title>
+                                            <description>کد کالا (Material)، مقدار (Quantity) و واحد اندازه‌گیری (UoM) را وارد کنید. این اطلاعات پایه قرارداد هستند.</description>
+                                            <tips>
+                                                <item>کالا: از لیست مواد قابل فروش انتخاب کنید</item>
+                                                <item>مقدار هدف (Target Qty) اجباری است</item>
+                                                <item>واحد اندازه‌گیری بر اساس کالا تعیین می‌شود (L60, KG, TON)</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step11_1.png" caption="انتخاب کالا"/>
+                                                <image src="images/step11_2.png" caption="وارد کردن مقدار"/>
+                                            </images>
+                                        </step>
+                                        <step number="12">
+                                            <title>شرایط قیمت</title>
+                                            <description>قیمت پایه (شرط ZPR0) و مالیات (شرط ZVAT با نرخ پیش‌فرض ۱۰%) را تنظیم کنید. در صورت نیاز تخفیف‌های دیگر نیز قابل اضافه است.</description>
+                                            <tips>
+                                                <item>ZPR0 (قیمت پایه) اجباری است</item>
+                                                <item>ZVAT (مالیات) پیش‌فرض 10%</item>
+                                                <item>ZPR2 (اعشار قیمت پایه) به صورت مبلغ کل وارد می‌شود</item>
+                                                <item>مالیات بر (ZPR0 × مقدار + ZPR2) محاسبه می‌گردد</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step12_1.png" caption="تنظیم قیمت پایه"/>
+                                                <image src="images/step12_2.png" caption="تعیین مالیات"/>
+                                            </images>
+                                        </step>
+                                        <step number="13">
+                                            <title>اعتبارسنجی</title>
+                                            <description>سیستم به طور خودکار فیلدهای اجباری را بررسی می‌کند. در صورت وجود خطا، پیغام مربوطه نمایش داده می‌شود. همه موارد را اصلاح کنید.</description>
+                                            <tips>
+                                                <item>قبل از ذخیره نهایی، همه خطاها را رفع کنید</item>
+                                                <item>روی موارد خطا کلیک کنید تا به مرحله مربوطه بروید</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step13_1.png" caption="اعتبارسنجی خودکار"/>
+                                                <image src="images/step13_2.png" caption="نمایش خطاها"/>
+                                            </images>
+                                        </step>
+                                        <step number="14">
+                                            <title>تکمیل</title>
+                                            <description>پس از رفع همه خطاها، داده‌های قرارداد کامل شده و آماده ذخیره است. در این مرحله می‌توانید یک بار دیگر اطلاعات را مرور کنید.</description>
+                                            <tips>
+                                                <item>اطلاعات را یک بار دیگر بررسی کنید</item>
+                                                <item>در صورت مشاهده مشکل، به مراحل قبل بازگردید</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step14_1.png" caption="مرور نهایی اطلاعات"/>
+                                                <image src="images/step14_2.png" caption="تأیید نهایی"/>
+                                            </images>
+                                        </step>
+                                        <step number="15">
+                                            <title>ذخیره نهایی</title>
+                                            <description>روی دکمه ذخیره (Save) کلیک کنید. سیستم یک شماره سند (Document Number) تولید می‌کند. آن را یادداشت نمایید. قرارداد شما ثبت شد.</description>
+                                            <tips>
+                                                <item>پس از ذخیره، شماره سند را یادداشت کنید</item>
+                                                <item>برای تغییر از VA42 و برای فاکتور از VF01 استفاده کنید</item>
+                                            </tips>
+                                            <images>
+                                                <image src="images/step15_1.png" caption="ذخیره قرارداد"/>
+                                                <image src="images/step15_2.png" caption="شماره سند تولید شده"/>
+                                            </images>
+                                        </step>
+                                    </stepDetails>
+
+                             <!-- ========== بخش ویدیو ========== -->
+                        <videoSection>
+                            <mainVideo>
+                                <src>clips/film.mp4</src>
+                                <title>ثبت قرارداد عرضه عمومی در SAP (VA41)</title>
+                                <description>در این ویدیو با فرآیند کامل ثبت قرارداد عرضه عمومی در بورس کالا و انرژی ایران با استفاده از تراکنش VA41 در SAP آشنا می‌شوید.</description>
+                            </mainVideo>
+
+                            <relatedLinks>
+                                <link video="clips/film.mp4" title="آموزش صدور فاکتور VF01">🎬 صدور فاکتور فروش (VF01)</link>
+                                <link video="clips/film.mp4" title="مدیریت مشتریان در SD">🎬 مدیریت مشتریان</link>
+                                <link video="clips/film.mp4" title="قیمت‌گذاری در قراردادها">🎬 قیمت‌گذاری</link>
+                            </relatedLinks>
+
+                            <suggestedVideos>
+                                <video src="clips/film.mp4" title="آشنایی با تراکنش VA41 در SAP" thumbnail="https://placehold.co/120x68/1e293b/fbbf24?text=Video" duration="12:30"/>
+                                <video src="clips/film.mp4" title="ثبت قرارداد عرضه عمومی - بخش دوم" thumbnail="https://placehold.co/120x68/1e293b/fbbf24?text=Video" duration="08:45"/>
+                                <video src="clips/film.mp4" title="قیمت‌گذاری در قراردادهای فروش" thumbnail="https://placehold.co/120x68/1e293b/fbbf24?text=Video" duration="15:20"/>
+                            </suggestedVideos>
+                        </videoSection>
+
+                        <!-- ========== بخش پیوست‌ها ========== -->
+                <attachments>
+                    <file name="راهنمای کامل تراکنش VA41" size="2.5 مگابایت" type="pdf" url="files/VA41_Guide.pdf" icon="bi-filetype-pdf"/>
+                    <file name="فرم ثبت قرارداد" size="1.2 مگابایت" type="excel" url="files/Contract_Form.xlsx" icon="bi-file-earmark-excel"/>
+                    <file name="اسلایدهای آموزشی" size="4.8 مگابایت" type="ppt" url="files/Training_Slides.pptx" icon="bi-filetype-ppt"/>
+                    <file name="فیلم آموزشی کامل" size="45 مگابایت" type="zip" url="files/Full_Training.zip" icon="bi-file-zip"/>
+                </attachments>
+
+                <!-- ========== بخش جمع‌بندی ========== -->
+        <outro>
+            <title>🏁 جمع‌بندی</title>
+            <description>پس از ثبت موفق، شماره سند را یادداشت کنید. برای تغییر از VA42 و برای فاکتور از VF01 استفاده کنید.</description>
+            <successMessage>تبریک! فرآیند را با موفقیت فرا گرفتید.</successMessage>
+        </outro>
+
+                                </module>
+    </script>
+
+    <script src="js/sd.js"></script>
+
+    <!-- اسکریپت اضافی برای عملکرد ویدیو (لایک، بازدید، تغییر ویدیو) -->
+    <script>
+       
+    </script>
+</body>
+</html>
