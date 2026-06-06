@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ساخت صفحه آموزش موضوع (جداسازی شده)</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+            .header h1 {
+                background: linear-gradient(135deg, #fbbf24, #f59e0b);
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                font-size: 2rem;
+            }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        /* فرم */
+        .form-panel {
+            background: white;
+            border-radius: 28px;
+            padding: 25px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+            .form-panel h2 {
+                color: #1e293b;
+                margin: 20px 0 15px 0;
+                border-bottom: 2px solid #f59e0b;
+                padding-bottom: 5px;
+            }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+            .form-group label {
+                font-weight: 600;
+                color: #334155;
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            .form-group input, .form-group textarea, .form-group select {
+                width: 100%;
+                padding: 8px 12px;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                font-family: inherit;
+            }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 10px 0;
+        }
+
+        .dynamic-item {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-add {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .btn-remove {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        /* پنل خروجی */
+        .preview-panel {
+            background: #1e293b;
+            border-radius: 28px;
+            padding: 25px;
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+            .preview-panel h2 {
+                color: #fbbf24;
+                border-bottom: 2px solid #fbbf24;
+            }
+
+        .output-area {
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 16px;
+            font-family: monospace;
+            font-size: 0.7rem;
+            white-space: pre-wrap;
+            max-height: 500px;
+            overflow: auto;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-primary, .btn-download, .btn-copy {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-download {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-copy {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .success-msg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #22c55e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 16px;
+            animation: fadeOut 3s ease forwards;
+            z-index: 1000;
+        }
+
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="bi bi-filetype-html"></i> سازنده صفحه آموزش تخصصی SAP</h1>
+            <p>اطلاعات را وارد کنید و خروجی HTML مستقل بگیرید (کاملاً جدا از هم)</p>
+        </div>
+        <div class="two-columns">
+            <!-- فرم ورودی -->
+            <div class="form-panel" id="formPanel">
+                <h2>اطلاعات پایه</h2>
+                <div class="form-group">
+                    <label>عنوان صفحه</label>
+                    <input type="text" id="pageTitle" value="شبیه‌ساز ثبت قرارداد VA41">
+                </div>
+                <div class="form-group">
+                    <label>زیر عنوان</label>
+                    <input type="text" id="pageSubtitle" value="آموزش کامل ثبت قرارداد عرضه عمومی در SAP">
+                </div>
+                <div class="form-group">
+                    <label>لینک بازگشت (صفحه اصلی ماژول)</label>
+                    <input type="text" id="backLink" value="module-sd.html">
+                </div>
+
+                <h2>اسپلش (اختیاری)</h2>
+                <div class="form-group">
+                    <label>فعال کردن اسپلش</label>
+                    <select id="splashEnabled">
+                        <option value="false">خیر</option>
+                        <option value="true">بله</option>
+                    </select>
+                </div>
+                <div id="splashFields" style="display:none;">
+                    <div class="form-group"><label>لوگو (ایموجی)</label><input type="text" id="splashLogo" value="⛽"></div>
+                    <div class="form-group"><label>عنوان اسپلش</label><input type="text" id="splashTitle" value="ثبت قرارداد عرضه عمومی"></div>
+                    <div class="form-group"><label>توضیحات اسپلش</label><input type="text" id="splashDesc" value="شبیه‌ساز تعاملی"></div>
+                    <div class="form-group"><label>متن دکمه شروع</label><input type="text" id="splashBtn" value="شروع"></div>
+                    <div class="form-group"><label>تهیه‌کننده (برچسب)</label><input type="text" id="creditLabel" value="تهیه‌کننده"></div>
+                    <div class="form-group"><label>سازمان</label><input type="text" id="creditOrg" value="واحد فناوری"></div>
+                    <div class="form-group"><label>نام</label><input type="text" id="creditName" value="علیرضا جمشیدی"></div>
+                </div>
+
+                <h2>تب‌های فعال</h2>
+                <div class="checkbox-group" id="tabsGroup">
+                    <label><input type="checkbox" value="intro" checked> مقدمه</label>
+                    <label><input type="checkbox" value="textual" checked> آموزش متنی تصویری</label>
+                    <label><input type="checkbox" value="video" checked> فیلم آموزشی</label>
+                    <label><input type="checkbox" value="checklist" checked> چک‌لیست</label>
+                    <label><input type="checkbox" value="outro" checked> جمع‌بندی</label>
+                </div>
+
+                <h2>بخش مقدمه</h2>
+                <div class="form-group"><label>هدف</label><textarea id="objective" rows="2">آشنایی کامل با فرآیند VA41</textarea></div>
+                <div class="form-group"><label>مخاطب هدف (هر خط یک مورد)</label><textarea id="audience" rows="2">کارشناسان فروش\nکاربران SAP</textarea></div>
+                <div class="form-group"><label>پیش‌نیازها (هر خط)</label><textarea id="prereq" rows="2">آشنایی با SAP\nمرورگر مدرن</textarea></div>
+                <div class="form-group"><label>ساختار فایل (هر خط)</label><textarea id="structure" rows="2">شبیه‌ساز گام به گام\nفیلم آموزشی</textarea></div>
+                <div class="form-group"><label>ویژگی‌ها (هر خط)</label><textarea id="features" rows="2">ذخیره خودکار\nحالت شب/روز</textarea></div>
+                <div class="form-group"><label>زمان تقریبی</label><input type="text" id="timeEstimate" value="30 دقیقه"></div>
+                <div class="form-group"><label>دستاورد نهایی</label><input type="text" id="achievement" value="ثبت مستقل قرارداد"></div>
+
+                <h2>آموزش متنی تصویری (گام‌ها)</h2>
+                <div id="stepsContainer"></div>
+                <button type="button" id="addStepBtn" class="btn-add">+ افزودن گام</button>
+
+                <h2>فیلم آموزشی</h2>
+                <div class="form-group"><label>آدرس ویدیو (مثال: video.mp4)</label><input type="text" id="videoSrc" value="images/film.mp4"></div>
+                <div class="form-group"><label>عنوان ویدیو</label><input type="text" id="videoTitle" value="آموزش VA41"></div>
+                <div class="form-group"><label>توضیحات ویدیو</label><textarea id="videoDesc" rows="2">در این ویدیو با فرآیند آشنا می‌شوید.</textarea></div>
+                <div class="form-group"><label>بازدید (متن)</label><input type="text" id="viewCount" value="۱,۲۴۵ بازدید"></div>
+                <div class="form-group"><label>تاریخ انتشار</label><input type="text" id="uploadDate" value="۱۴۰۳/۰۱/۱۵"></div>
+                <div class="form-group"><label>تعداد لایک</label><input type="number" id="likeCount" value="128"></div>
+                <div class="form-group"><label>تعداد دیسلایک</label><input type="number" id="dislikeCount" value="12"></div>
+                <h3>ویدیوهای مرتبط</h3>
+                <div id="relatedContainer"></div>
+                <button type="button" id="addRelatedBtn" class="btn-add">+ افزودن ویدیوی مرتبط</button>
+
+                <h2>چک‌لیست</h2>
+                <div id="checklistContainer"></div>
+                <button type="button" id="addChecklistBtn" class="btn-add">+ افزودن آیتم چک‌لیست</button>
+
+                <h2>جمع‌بندی</h2>
+                <div class="form-group"><label>متن جمع‌بندی</label><textarea id="outroText" rows="2">شماره سند را یادداشت کنید.</textarea></div>
+                <div class="form-group"><label>متن جعبه موفقیت</label><input type="text" id="successText" value="تبریک! فرآیند با موفقیت انجام شد."></div>
+            </div>
+
+            <!-- پنل خروجی -->
+            <div class="preview-panel">
+                <h2><i class="bi bi-code-square"></i> خروجی HTML (قابل کپی)</h2>
+                <div class="output-area" id="outputArea">HTML تولید شده در اینجا نمایش داده می‌شود...</div>
+                <div class="btn-group">
+                    <button class="btn-primary" id="generateBtn">تولید HTML</button>
+                    <button class="btn-download" id="downloadBtn">دانلود فایل .html</button>
+                    <button class="btn-copy" id="copyBtn">کپی به کلیپ‌بورد</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- داده‌های داینامیک ----------
+        let steps = [
+            { title: "ورود به تراکنش VA41", description: "کد تراکنش را وارد کنید.", image: "", tips: "از مسیر Sales → Contract" },
+            { title: "تکمیل اطلاعات پایه", description: "سازمان فروش، کانال، بخش را وارد کنید.", image: "", tips: "فیلدهای اجباری را پر کنید" }
+        ];
+        let relatedVideos = [
+            { title: "آموزش VF01", url: "vf01.html", thumb: "" },
+            { title: "مدیریت قراردادها", url: "contracts.html", thumb: "" }
+        ];
+        let checklistItems = ["ورود به VA41", "تکمیل اطلاعات پایه", "ذخیره نهایی"];
+
+        // ---------- توابع کمکی ----------
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // ---------- ساخت فرم‌های داینامیک ----------
+        function buildStepsForm() {
+            const container = document.getElementById('stepsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            steps.forEach((step, idx) => {
+                const div = document.createElement('div');
+                div.className = 'dynamic-item';
+                div.innerHTML = `
+                    <div class="form-group"><label>عنوان گام ${idx + 1}</label><input type="text" class="step-title" value="${escapeHtml(step.title)}" data-idx="${idx}"></div>
+                    <div class="form-group"><label>توضیحات</label><textarea class="step-desc" rows="2" data-idx="${idx}">${escapeHtml(step.description)}</textarea></div>
+                    <div class="form-group"><label>آدرس تصویر (اختیاری)</label><input type="text" class="step-img" value="${escapeHtml(step.image)}" data-idx="${idx}"></div>
+                    <div class="form-group"><label>نکات اضافی</label><textarea class="step-tips" rows="2" data-idx="${idx}">${escapeHtml(step.tips)}</textarea></div>
+                    <button class="btn-remove" data-idx="${idx}">حذف گام</button>
+                `;
+                container.appendChild(div);
+            });
+            attachStepEvents();
+        }
+
+        function attachStepEvents() {
+            document.querySelectorAll('#stepsContainer .step-title').forEach(inp => {
+                inp.addEventListener('input', function (e) { let idx = parseInt(e.target.dataset.idx); if (!isNaN(idx)) steps[idx].title = e.target.value; updateOutput(); });
+            });
+            document.querySelectorAll('#stepsContainer .step-desc').forEach(ta => {
+                ta.addEventListener('input', function (e) { let idx = parseInt(e.target.dataset.idx); if (!isNaN(idx)) steps[idx].description = e.target.value; updateOutput(); });
+            });
+            document.querySelectorAll('#stepsContainer .step-img').forEach(inp => {
+                inp.addEventListener('input', function (e) { let idx = parseInt(e.target.dataset.idx); if (!isNaN(idx)) steps[idx].image = e.target.value; updateOutput(); });
+            });
+            document.querySelectorAll('#stepsContainer .step-tips').forEach(ta => {
+                ta.addEventListener('input', function (e) { let idx = parseInt(e.target.dataset.idx); if (!isNaN(idx)) steps[idx].tips = e.target.value; updateOutput(); });
+            });
+            document.querySelectorAll('#stepsContainer .btn-remove').forEach(btn => {
+                btn.addEventListener('click', function (e) { let idx = parseInt(e.currentTarget.dataset.idx); if (!isNaN(idx)) { steps.splice(idx, 1); buildStepsForm(); updateOutput(); } });
+            });
+        }
+
+        function buildRelatedForm() {
+            const container = document.getElementById('relatedContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            relatedVideos.forEach((vid, idx) => {
+                const div = document.createElement('div');
+                div.className = 'dynamic-item';
+                div.innerHTML = `
+                    <div class="form-group"><label>عنوان ویدیو</label><input type="text" class="rel-title" value="${escapeHtml(vid.title)}" data-idx="${idx}"></div>
+                    <div class="form-group"><label>آدرس لینک</label><input type="text" class="rel-url" value="${escapeHtml(vid.url)}" data-idx="${idx}"></div>
+                    <div class="form-group"><label>آدرس تصویر بند انگشتی (اختیاری)</label><input type="text" class="rel-thumb" value="${escapeHtml(vid.thumb)}" data-idx="${idx}"></div>
+                    <button class="btn-remove" data-idx="${idx}">حذف ویدیو</button>
+                `;
+                container.appendChild(div);
+            });
+            attachRelatedEvents();
+        }
+
+        function attachRelatedEvents() {
+            document.querySelectorAll('#relatedContainer .rel-title').forEach(inp => {
+                inp.addEventListener('input', function (e) { let idx = parseInt(e.target.dataset.idx); if (!isNaN(idx)) relatedVideos[idx].title = e.target.value; updateOutput(); });
+            });
+            document.querySelectorAll('#relatedContainer .rel-url').forEach(inp => {
+                inp.addEventListener('input', function (e) { let idx = parseInt(e.target.dataset.idx); if (!isNaN(idx)) relatedVideos[idx].url = e.target.value; updateOutput(); });
+            });
+            document.querySelectorAll('#relatedContainer .rel-thumb').forEach(inp => {
+                inp.addEventListener('input', function (e) { let idx = parseInt(e.target.dataset.idx); if (!isNaN(idx)) relatedVideos[idx].thumb = e.target.value; updateOutput(); });
+            });
+            document.querySelectorAll('#relatedContainer .btn-remove').forEach(btn => {
+                btn.addEventListener('click', function (e) { let idx = parseInt(e.currentTarget.dataset.idx); if (!isNaN(idx)) { relatedVideos.splice(idx, 1); buildRelatedForm(); updateOutput(); } });
+            });
+        }
+
+        function buildChecklistForm() {
+            const container = document.getElementById('checklistContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            checklistItems.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'dynamic-item';
+                div.innerHTML = `
+                    <div class="form-group"><label>متن آیتم</label><input type="text" class="check-text" value="${escapeHtml(item)}" data-idx="${idx}"></div>
+                    <button class="btn-remove" data-idx="${idx}">حذف آیتم</button>
+                `;
+                container.appendChild(div);
+            });
+            attachChecklistEvents();
+        }
+
+        function attachChecklistEvents() {
+            document.querySelectorAll('#checklistContainer .check-text').forEach(inp => {
+                inp.addEventListener('input', function (e) { let idx = parseInt(e.target.dataset.idx); if (!isNaN(idx)) checklistItems[idx] = e.target.value; updateOutput(); });
+            });
+            document.querySelectorAll('#checklistContainer .btn-remove').forEach(btn => {
+                btn.addEventListener('click', function (e) { let idx = parseInt(e.currentTarget.dataset.idx); if (!isNaN(idx)) { checklistItems.splice(idx, 1); buildChecklistForm(); updateOutput(); } });
+            });
+        }
+
+        // ---------- تولید HTML نهایی ----------
+        function generateFullHTML() {
+            const pageTitle = document.getElementById('pageTitle').value;
+            const pageSubtitle = document.getElementById('pageSubtitle').value;
+            const backLink = document.getElementById('backLink').value;
+            const splashEnabled = document.getElementById('splashEnabled').value === 'true';
+            const splashLogo = document.getElementById('splashLogo').value;
+            const splashTitle = document.getElementById('splashTitle').value;
+            const splashDesc = document.getElementById('splashDesc').value;
+            const splashBtn = document.getElementById('splashBtn').value;
+            const creditLabel = document.getElementById('creditLabel').value;
+            const creditOrg = document.getElementById('creditOrg').value;
+            const creditName = document.getElementById('creditName').value;
+
+            const activeTabs = Array.from(document.querySelectorAll('#tabsGroup input:checked')).map(cb => cb.value);
+            const hasIntro = activeTabs.includes('intro');
+            const hasTextual = activeTabs.includes('textual');
+            const hasVideo = activeTabs.includes('video');
+            const hasChecklist = activeTabs.includes('checklist');
+            const hasOutro = activeTabs.includes('outro');
+
+            const objective = document.getElementById('objective').value;
+            const audience = document.getElementById('audience').value.split('\n').filter(l => l.trim());
+            const prereq = document.getElementById('prereq').value.split('\n').filter(l => l.trim());
+            const structure = document.getElementById('structure').value.split('\n').filter(l => l.trim());
+            const features = document.getElementById('features').value.split('\n').filter(l => l.trim());
+            const timeEstimate = document.getElementById('timeEstimate').value;
+            const achievement = document.getElementById('achievement').value;
+
+            const videoSrc = document.getElementById('videoSrc').value;
+            const videoTitle = document.getElementById('videoTitle').value;
+            const videoDesc = document.getElementById('videoDesc').value;
+            const viewCount = document.getElementById('viewCount').value;
+            const uploadDate = document.getElementById('uploadDate').value;
+            const likeCount = document.getElementById('likeCount').value;
+            const dislikeCount = document.getElementById('dislikeCount').value;
+
+            const outroText = document.getElementById('outroText').value;
+            const successText = document.getElementById('successText').value;
+
+            // ---------- ساخت بخش‌های HTML ----------
+            let splashHtml = '';
+            if (splashEnabled) {
+                splashHtml = `<div id="splashScreen" class="splash-overlay">
+                    <div class="splash-card">
+                        <div class="splash-logo">${escapeHtml(splashLogo)}</div>
+                        <h2>${escapeHtml(splashTitle)}</h2>
+                        <p>${escapeHtml(splashDesc)}</p>
+                        <div class="splash-credit-box"><div>${escapeHtml(creditLabel)}</div><div>${escapeHtml(creditOrg)}</div><div>${escapeHtml(creditName)}</div></div>
+                        <button class="btn-start" id="startSimulatorBtn">${escapeHtml(splashBtn)}</button>
+                    </div>
+                </div>`;
+            }
+
+            let introHtml = '';
+            if (hasIntro) {
+                introHtml = `<div id="intro-section" class="section-content active-section">
+                    <h2>📖 مقدمه</h2>
+                    <div class="objective-box"><p>${escapeHtml(objective)}</p></div>
+                    <div class="two-columns"><div><h3>👥 مخاطب هدف</h3><ul>${audience.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div><div><h3>📚 پیش‌نیازها</h3><ul>${prereq.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div></div>
+                    <div><h3>🗂️ ساختار فایل</h3><ul>${structure.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div>
+                    <div><h3>✨ ویژگی‌ها</h3><ul>${features.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul></div>
+                    <div class="stats-row"><span>⏱️ زمان: ${escapeHtml(timeEstimate)}</span> | <span>🏆 دستاورد: ${escapeHtml(achievement)}</span></div>
+                </div>`;
+            }
+
+            let textualHtml = '';
+            if (hasTextual && steps.length > 0) {
+                let stepsHtml = '';
+                let sidebarHtml = '';
+                steps.forEach((step, idx) => {
+                    sidebarHtml += `<div class="sidebar-step" data-step="${idx}">${escapeHtml(step.title)}</div>`;
+                    stepsHtml += `<div class="textual-step" id="step-${idx}" style="display:${idx === 0 ? 'block' : 'none'}">
+                        <h3>${escapeHtml(step.title)}</h3>
+                        ${step.image ? `<img src="${escapeHtml(step.image)}" class="step-img">` : ''}
+                        <div class="desc">${escapeHtml(step.description)}</div>
+                        ${step.tips ? `<div class="tips"><strong>نکات:</strong> ${escapeHtml(step.tips)}</div>` : ''}
+                    </div>`;
+                });
+                textualHtml = `<div id="textual-section" class="section-content">
+                    <div class="textual-container">
+                        <div class="textual-sidebar"><h3>📖 فهرست مراحل</h3><div id="sidebarStepsList">${sidebarHtml}</div></div>
+                        <div class="textual-main"><div id="textualStepsContainer">${stepsHtml}</div>
+                        <div class="nav-buttons"><button class="btn-wiz-prev" id="textualPrevBtn">▶ مرحله قبل</button><button class="btn-wiz-next" id="textualNextBtn">مرحله بعد ◀</button></div></div>
+                    </div>
+                </div>`;
+            }
+
+            let videoHtml = '';
+            if (hasVideo) {
+                let relatedHtml = '';
+                relatedVideos.forEach(v => {
+                    relatedHtml += `<div class="related-video"><a href="${escapeHtml(v.url)}" target="_blank">${v.thumb ? `<img src="${escapeHtml(v.thumb)}">` : ''}<span>${escapeHtml(v.title)}</span></a></div>`;
+                });
+                videoHtml = `<div id="video-section" class="section-content">
+                    <div class="video-container">
+                        <div class="video-main">
+                            <video src="${escapeHtml(videoSrc)}" controls style="width:100%; border-radius:12px;"></video>
+                            <h3>${escapeHtml(videoTitle)}</h3>
+                            <div class="video-stats"><span>${escapeHtml(viewCount)}</span> | <span>${escapeHtml(uploadDate)}</span></div>
+                            <div class="video-actions"><button class="like-btn">👍 ${likeCount}</button> <button class="dislike-btn">👎 ${dislikeCount}</button></div>
+                            <div class="video-description">${escapeHtml(videoDesc)}</div>
+                        </div>
+                        <div class="video-sidebar"><h4>ویدیوهای مرتبط</h4><div class="related-list">${relatedHtml}</div></div>
+                    </div>
+                </div>`;
+            }
+
+            let checklistHtml = '';
+            if (hasChecklist && checklistItems.length > 0) {
+                checklistHtml = `<div id="checklist-section" class="section-content"><h2>📋 چک‌لیست نهایی</h2><ul>${checklistItems.map(i => `<li><label><input type="checkbox"> ${escapeHtml(i)}</label></li>`).join('')}</ul></div>`;
+            }
+
+            let outroHtml = '';
+            if (hasOutro) {
+                outroHtml = `<div id="outro-section" class="section-content"><h2>🏁 جمع‌بندی</h2><p>${escapeHtml(outroText)}</p><div class="success-box">${escapeHtml(successText)}</div></div>`;
+            }
+
+            // تب‌ها
+            let tabsHtml = '<div class="tabs-wrapper">';
+            if (hasIntro) tabsHtml += '<button class="tab-btn active" data-tab="intro">📖 مقدمه</button>';
+            if (hasTextual) tabsHtml += '<button class="tab-btn" data-tab="textual">📘 آموزش متنی</button>';
+            if (hasVideo) tabsHtml += '<button class="tab-btn" data-tab="video">🎬 فیلم</button>';
+            if (hasChecklist) tabsHtml += '<button class="tab-btn" data-tab="checklist">📋 چک‌لیست</button>';
+            if (hasOutro) tabsHtml += '<button class="tab-btn" data-tab="outro">🏁 جمع‌بندی</button>';
+            tabsHtml += '</div>';
+
+            // نهایتاً صفحه کامل
+            return `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>${escapeHtml(pageTitle)}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body { font-family: 'Vazirmatn', sans-serif; background: linear-gradient(135deg, #0f2b3d 0%, #1a4a6f 100%); color: #f0f9ff; line-height: 1.6; padding: 2rem; min-height: 100vh; }
+            .container { max-width: 1200px; margin: 0 auto; }
+            .module-header { text-align: center; margin-bottom: 2rem; }
+            .back-btn { display: inline-block; background: rgba(255,255,255,0.15); padding: 0.5rem 1.2rem; border-radius: 40px; color: #ffd966; text-decoration: none; margin-bottom: 1rem; }
+            .tabs-wrapper { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 2rem; }
+            .tab-btn { background: rgba(255,255,255,0.1); border: none; padding: 8px 20px; border-radius: 40px; color: white; cursor: pointer; font-family: inherit; }
+            .tab-btn.active { background: #ffb347; color: #1e2f3f; }
+            .section-content { display: none; background: rgba(0,0,0,0.3); border-radius: 28px; padding: 25px; margin-top: 1rem; }
+            .section-content.active-section { display: block; }
+            .textual-container { display: flex; gap: 20px; flex-wrap: wrap; }
+            .textual-sidebar { flex: 1; background: rgba(255,255,255,0.1); border-radius: 20px; padding: 15px; }
+            .textual-main { flex: 3; }
+            .sidebar-step { padding: 10px; margin: 5px 0; background: rgba(255,255,255,0.05); border-radius: 12px; cursor: pointer; }
+            .sidebar-step.active { background: #ffb347; color: #1e2f3f; }
+            .step-img { max-width: 100%; border-radius: 16px; margin: 10px 0; }
+            .nav-buttons { display: flex; justify-content: space-between; margin-top: 20px; }
+            .btn-wiz-prev, .btn-wiz-next { background: #ffb347; border: none; padding: 8px 16px; border-radius: 40px; cursor: pointer; }
+            .video-container { display: flex; gap: 20px; flex-wrap: wrap; }
+            .video-main { flex: 2; }
+            .video-sidebar { flex: 1; }
+            .related-list .related-video { margin-bottom: 15px; }
+            .checklist li { list-style: none; margin: 10px 0; }
+            .success-box { background: #10b981; padding: 15px; border-radius: 20px; margin-top: 20px; text-align: center; }
+            .splash-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+            .splash-card { background: #1e293b; padding: 2rem; border-radius: 2rem; text-align: center; max-width: 500px; }
+            .btn-start { background: #ffb347; border: none; padding: 10px 20px; border-radius: 40px; margin-top: 20px; cursor: pointer; }
+            @media (max-width: 800px) { .textual-container, .video-container { flex-direction: column; } }
+        </style>
+</head>
+<body>
+${splashHtml}
+<div class="container" id="mainApp" style="${splashEnabled ? 'display:none' : ''}">
+        <div class="module-header">
+            <a href="${escapeHtml(backLink)}" class="back-btn">← بازگشت به صفحه اصلی</a>
+            <h1>${escapeHtml(pageTitle)}</h1>
+            <p>${escapeHtml(pageSubtitle)}</p>
+        </div>
+        ${tabsHtml}
+        ${introHtml}
+        ${textualHtml}
+        ${videoHtml}
+        ${checklistHtml}
+        ${outroHtml}
+</div>
+<script>
+        const splash = document.getElementById('splashScreen');
+        const mainApp = document.getElementById('mainApp');
+        if(splash) {
+            const startBtn = document.getElementById('startSimulatorBtn');
+            if(startBtn) startBtn.addEventListener('click', () => { splash.style.display = 'none'; mainApp.style.display = 'block'; });
+        }
+        // تب‌ها
+        const tabs = document.querySelectorAll('.tab-btn');
+        const sections = {
+            intro: document.getElementById('intro-section'),
+            textual: document.getElementById('textual-section'),
+            video: document.getElementById('video-section'),
+            checklist: document.getElementById('checklist-section'),
+            outro: document.getElementById('outro-section')
+        };
+        function activateTab(tabId) {
+            Object.keys(sections).forEach(id => { if(sections[id]) sections[id].classList.remove('active-section'); });
+            if(sections[tabId]) sections[tabId].classList.add('active-section');
+            tabs.forEach(btn => { btn.classList.remove('active'); if(btn.dataset.tab === tabId) btn.classList.add('active'); });
+        }
+        tabs.forEach(btn => { btn.addEventListener('click', () => activateTab(btn.dataset.tab)); });
+        if(tabs.length) activateTab(tabs[0].dataset.tab);
+        // گام‌های متنی
+        let currentStep = 0;
+        const stepsDivs = document.querySelectorAll('.textual-step');
+        const sidebarSteps = document.querySelectorAll('.sidebar-step');
+        function showStep(index) {
+            stepsDivs.forEach((s,i) => s.style.display = i===index ? 'block' : 'none');
+            sidebarSteps.forEach((s,i) => s.classList.toggle('active', i===index));
+            currentStep = index;
+        }
+        if(stepsDivs.length) {
+            showStep(0);
+            const prevBtn = document.getElementById('textualPrevBtn');
+            const nextBtn = document.getElementById('textualNextBtn');
+            if(prevBtn) prevBtn.addEventListener('click', () => { if(currentStep > 0) showStep(currentStep-1); });
+            if(nextBtn) nextBtn.addEventListener('click', () => { if(currentStep < stepsDivs.length-1) showStep(currentStep+1); });
+            sidebarSteps.forEach((step, idx) => { step.addEventListener('click', () => showStep(idx)); });
+        }
+        // دکمه‌های لایک/دیسلایک
+        document.querySelectorAll('.like-btn').forEach(btn => btn.addEventListener('click', () => alert('👍 لایک کردید!')));
+        document.querySelectorAll('.dislike-btn').forEach(btn => btn.addEventListener('click', () => alert('👎 دیسلایک کردید!')));
+    </script>
+</body>
+</html>`;
+    }
+
+    let currentHtml = '';
+    function updateOutput() {
+        currentHtml = generateFullHTML();
+        const outputArea = document.getElementById('outputArea');
+        if (outputArea) {
+            outputArea.innerHTML = currentHtml.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+    }
+
+    function downloadFile() {
+        if (!currentHtml) currentHtml = generateFullHTML();
+        const blob = new Blob([currentHtml], {type: 'text/html'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'topic-page.html';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showMessage('✅ فایل با موفقیت دانلود شد');
+    }
+
+    function copyToClipboard() {
+        if (!currentHtml) currentHtml = generateFullHTML();
+        navigator.clipboard.writeText(currentHtml).then(() => showMessage('✅ کد HTML کپی شد'));
+    }
+
+    function showMessage(msg) {
+        const div = document.createElement('div');
+        div.className = 'success-msg';
+        div.innerText = msg;
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 3000);
+    }
+
+    // ---------- رویدادهای اولیه ----------
+    document.getElementById('splashEnabled').addEventListener('change', function() {
+        document.getElementById('splashFields').style.display = this.value === 'true' ? 'block' : 'none';
+        updateOutput();
+    });
+    document.getElementById('addStepBtn').addEventListener('click', () => {
+        steps.push({ title: "گام جدید", description: "توضیحات", image: "", tips: "" });
+        buildStepsForm();
+        updateOutput();
+    });
+    document.getElementById('addRelatedBtn').addEventListener('click', () => {
+        relatedVideos.push({ title: "ویدیوی جدید", url: "#", thumb: "" });
+        buildRelatedForm();
+        updateOutput();
+    });
+    document.getElementById('addChecklistBtn').addEventListener('click', () => {
+        checklistItems.push("آیتم جدید");
+        buildChecklistForm();
+        updateOutput();
+    });
+    document.getElementById('generateBtn').addEventListener('click', updateOutput);
+    document.getElementById('downloadBtn').addEventListener('click', downloadFile);
+    document.getElementById('copyBtn').addEventListener('click', copyToClipboard);
+    document.querySelectorAll('#formPanel input, #formPanel textarea, #tabsGroup input').forEach(el => el.addEventListener('input', updateOutput));
+
+    // مقداردهی اولیه
+    buildStepsForm();
+    buildRelatedForm();
+    buildChecklistForm();
+    updateOutput();
+</script>
+</body>
+</html>

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ساختار ساز HTML | صفحه ماژول SD (رفت و برگشت)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+            .header h1 {
+                background: linear-gradient(135deg, #fbbf24, #f59e0b);
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                font-size: 2rem;
+            }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .form-panel {
+            background: white;
+            border-radius: 28px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+            .form-panel h2 {
+                color: #1e293b;
+                margin-bottom: 20px;
+                border-bottom: 2px solid #f59e0b;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+            .form-group label {
+                font-weight: 600;
+                color: #334155;
+                display: block;
+                margin-bottom: 6px;
+            }
+
+            .form-group input, .form-group textarea {
+                width: 100%;
+                padding: 10px 14px;
+                border: 1px solid #e2e8f0;
+                border-radius: 16px;
+                font-family: inherit;
+            }
+
+        .upload-area {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 25px;
+            border: 1px dashed #cbd5e1;
+        }
+
+            .upload-area label {
+                font-weight: 600;
+                color: #1e293b;
+                display: block;
+                margin-bottom: 10px;
+            }
+
+        .file-input-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+            .file-input-wrapper input[type="file"] {
+                flex: 1;
+                padding: 8px;
+                border: 1px solid #e2e8f0;
+                border-radius: 16px;
+                background: white;
+            }
+
+        .btn-upload {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .btn-upload:hover {
+                background: #2563eb;
+            }
+
+        .topic-item {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .topic-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .topic-row-full {
+            margin-bottom: 10px;
+        }
+
+        .topic-item input, .topic-item textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .remove-topic {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .add-topic-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 14px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .preview-panel {
+            background: #1e293b;
+            border-radius: 28px;
+            padding: 30px;
+            color: #e2e8f0;
+        }
+
+            .preview-panel h2 {
+                color: #fbbf24;
+                border-bottom: 2px solid #fbbf24;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+        .html-preview {
+            background: #0f172a;
+            padding: 20px;
+            border-radius: 20px;
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 0.7rem;
+            white-space: pre-wrap;
+            max-height: 550px;
+            overflow-y: auto;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-generate, .btn-download, .btn-copy {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-generate {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-download {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-copy {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .success-msg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #22c55e;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 16px;
+            animation: fadeOut 3s ease forwards;
+            z-index: 1000;
+        }
+
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="bi bi-arrow-repeat"></i> ساختار ساز HTML | رفت و برگشت (ساخت + ویرایش)</h1>
+            <p>می‌توانید یک فایل HTML موجود را آپلود کنید یا از فرم زیر یک فایل جدید بسازید</p>
+        </div>
+        <div class="two-columns">
+            <div class="form-panel">
+                <!-- بخش آپلود -->
+                <div class="upload-area">
+                    <label><i class="bi bi-upload"></i> آپلود فایل HTML موجود (برای ویرایش)</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="uploadFile" accept=".html, .htm">
+                        <button type="button" class="btn-upload" id="uploadBtn"><i class="bi bi-folder-symlink"></i> بارگذاری و ویرایش</button>
+                    </div>
+                    <p style="font-size: 0.7rem; color: #475569; margin-top: 8px;">فایل‌هایی که توسط همین ابزار ساخته شده‌اند را می‌توانید آپلود کنید.</p>
+                </div>
+
+                <h2><i class="bi bi-info-circle"></i> اطلاعات هدر صفحه</h2>
+                <div class="form-group">
+                    <label>📌 عنوان اصلی</label>
+                    <input type="text" id="headerTitle" value="ماژول SD">
+                </div>
+                <div class="form-group">
+                    <label>📝 زیر عنوان</label>
+                    <input type="text" id="headerSubtitle" value="فروش و توزیع (Sales &amp; Distribution) | آموزش تخصصی فرآیندهای کلیدی">
+                </div>
+                <div class="form-group">
+                    <label>🏷️ نشان (Badge)</label>
+                    <input type="text" id="headerBadge" value="6 موضوع تخصصی | آماده برای یادگیری">
+                </div>
+                <h2><i class="bi bi-grid-3x3-gap-fill"></i> موضوعات (هر موضوع یک لینک)</h2>
+                <div id="topicsContainer"></div>
+                <button type="button" class="add-topic-btn" id="addTopicBtn">+ افزودن موضوع جدید</button>
+            </div>
+
+            <div class="preview-panel">
+                <h2><i class="bi bi-eye"></i> پیش‌نمایش HTML خروجی</h2>
+                <div class="html-preview" id="htmlPreview">
+                    HTML ساخته شده در اینجا نمایش داده می‌شود...
+                </div>
+                <div class="btn-group">
+                    <button class="btn-generate" id="generateBtn"> تولید HTML</button>
+                    <button class="btn-download" id="downloadBtn"> دانلود فایل .html</button>
+                    <button class="btn-copy" id="copyBtn"> کپی HTML</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // داده‌های اولیه
+        let topics = [
+            { link: "", icon: "fas fa-file-signature", title: "📋 ثبت قرارداد عرضه عمومی داخلی", description: "آشنایی کامل با فرآیند ثبت قرارداد عرضه عمومی در بورس کالا و انرژی ایران (تراکنش VA41 در SAP)" },
+            { link: "", icon: "fas fa-file-invoice", title: "صدور فاکتور فروش", description: "فرآیند صدور فاکتور فروش نفت خام و فرآوردههای نفتی (تراکنش VF01)" },
+            { link: "", icon: "fas fa-truck", title: "حمل و نقل و بارگیری", description: "مدیریت فرآیند حمل و نقل و بارگیری محمولههای نفتی" },
+            { link: "", icon: "fas fa-chart-line", title: "قیمتگذاری و تخفیف", description: "تنظیم شرایط قیمت، تخفیفها و سربارهای فروش" },
+            { link: "", icon: "fas fa-handshake", title: "مدیریت مشتریان", description: "ثبت و مدیریت اطلاعات مشتریان و طرفین قرارداد" },
+            { link: "", icon: "fas fa-chart-pie", title: "گزارشهای فروش", description: "تحلیل و گزارشگیری از فرآیندهای فروش و توزیع" }
+        ];
+
+        // ساخت فرم موضوعات
+        function buildTopicsForm() {
+            const container = document.getElementById('topicsContainer');
+            container.innerHTML = '';
+            topics.forEach((topic, idx) => {
+                const div = document.createElement('div');
+                div.className = 'topic-item';
+                div.innerHTML = `
+                    <h3>موضوع ${idx + 1}</h3>
+                    <div class="topic-row">
+                        <input type="text" placeholder="لینک موضوع (مثال: SD_VA41.html)" value="${escapeHtml(topic.link)}" data-field="link" data-index="${idx}">
+                        <input type="text" placeholder="آیکون (مثل fas fa-file)" value="${escapeHtml(topic.icon)}" data-field="icon" data-index="${idx}">
+                    </div>
+                    <div class="topic-row-full">
+                        <input type="text" placeholder="عنوان" value="${escapeHtml(topic.title)}" data-field="title" data-index="${idx}">
+                    </div>
+                    <div class="topic-row-full">
+                        <textarea placeholder="توضیحات" rows="2" data-field="description" data-index="${idx}">${escapeHtml(topic.description)}</textarea>
+                    </div>
+                    <button class="remove-topic" data-index="${idx}">حذف موضوع</button>
+                `;
+                container.appendChild(div);
+            });
+
+            document.querySelectorAll('#topicsContainer input, #topicsContainer textarea').forEach(field => {
+                field.addEventListener('input', function () {
+                    let idx = parseInt(this.dataset.index);
+                    let fld = this.dataset.field;
+                    if (!isNaN(idx) && topics[idx]) topics[idx][fld] = this.value;
+                    generateHTML();
+                });
+            });
+            document.querySelectorAll('.remove-topic').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    let idx = parseInt(this.dataset.index);
+                    if (!isNaN(idx) && topics.length > 1) {
+                        topics.splice(idx, 1);
+                        buildTopicsForm();
+                        generateHTML();
+                    }
+                });
+            });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // تولید HTML کامل خروجی
+        function generateFullHTML() {
+            const headerTitle = document.getElementById('headerTitle').value;
+            const headerSubtitle = document.getElementById('headerSubtitle').value;
+            const headerBadge = document.getElementById('headerBadge').value;
+
+            let cardsHtml = '';
+            topics.forEach(topic => {
+                const link = topic.link && topic.link.trim() !== '' ? topic.link : '#';
+                cardsHtml += `
+                    <a href="${escapeHtml(link)}" class="topic-card" target="_blank">
+                        <div class="topic-icon"><i class="${escapeHtml(topic.icon)}"></i></div>
+                        <div class="topic-title">${escapeHtml(topic.title)}</div>
+                        <div class="topic-desc">${escapeHtml(topic.description)}</div>
+                        <span class="topic-badge"><i class="fas fa-play-circle"></i> شروع آموزش</span>
+                    </a>
+                `;
+            });
+
+            return `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+        <title>ماژول SD | فروش و توزیع</title>
+        <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body {
+                font-family: 'Vazirmatn', sans-serif;
+                background: linear-gradient(135deg, #0f2b3d 0%, #1a4a6f 100%);
+                color: #f0f9ff;
+                line-height: 1.6;
+                padding: 2rem 1.5rem;
+                min-height: 100vh;
+            }
+            .container { max-width: 1200px; margin: 0 auto; }
+            .module-header { text-align: center; margin-bottom: 3rem; }
+            .back-btn {
+                display: inline-block;
+                background: rgba(255,255,255,0.15);
+                backdrop-filter: blur(5px);
+                padding: 0.5rem 1.2rem;
+                border-radius: 40px;
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+                color: #ffd966;
+                text-decoration: none;
+                border: 1px solid rgba(255,200,100,0.4);
+                transition: 0.3s;
+            }
+            .back-btn:hover { background: rgba(255,200,100,0.3); transform: translateX(-5px); }
+            .module-header h1 {
+                font-size: 2.5rem;
+                font-weight: 800;
+                background: linear-gradient(120deg, #FFE6B0, #FFB347);
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+            }
+            .badge-sd {
+                display: inline-block;
+                background: rgba(255,180,71,0.2);
+                padding: 0.3rem 1.2rem;
+                border-radius: 30px;
+                font-size: 0.85rem;
+                border: 1px solid #ffb347;
+            }
+            .topics-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 1.8rem;
+                margin: 2rem 0;
+            }
+            .topic-card {
+                background: rgba(20, 45, 65, 0.8);
+                backdrop-filter: blur(5px);
+                border-radius: 1.5rem;
+                padding: 1.5rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                border: 1px solid rgba(255,200,100,0.25);
+                text-decoration: none;
+                display: block;
+                color: inherit;
+            }
+            .topic-card:hover {
+                transform: translateY(-8px);
+                background: rgba(35, 70, 100, 0.9);
+                border-color: #ffb347;
+                box-shadow: 0 15px 30px -12px rgba(0,0,0,0.4);
+            }
+            .topic-icon {
+                width: 60px;
+                height: 60px;
+                background: linear-gradient(135deg, #ffb347, #ff8c1a);
+                border-radius: 18px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 1.2rem;
+            }
+            .topic-icon i { font-size: 2rem; color: #1e2f3f; }
+            .topic-title { font-size: 1.3rem; font-weight: 700; color: #fff3e0; margin-bottom: 0.5rem; }
+            .topic-desc { font-size: 0.85rem; color: #c4d9f0; }
+            .topic-badge {
+                display: inline-block;
+                margin-top: 1rem;
+                font-size: 0.7rem;
+                background: rgba(255,180,71,0.3);
+                padding: 0.2rem 0.8rem;
+                border-radius: 20px;
+                color: #ffd966;
+            }
+            .footer-note {
+                text-align: center;
+                margin-top: 3rem;
+                padding-top: 2rem;
+                border-top: 1px solid rgba(255,215,150,0.2);
+                font-size: 0.8rem;
+                color: #a8c8e8;
+            }
+        </style>
+</head>
+<body>
+<div class="container">
+        <div class="module-header">
+            <a href="index.html" class="back-btn"><i class="fas fa-arrow-right"></i> بازگشت به صفحه اصلی</a>
+            <h1><i class="fas fa-truck-fast"></i> ${escapeHtml(headerTitle)}</h1>
+            <p>${escapeHtml(headerSubtitle)}</p>
+            <div class="badge-sd"><i class="fas fa-graduation-cap"></i> ${escapeHtml(headerBadge)}</div>
+        </div>
+        <div class="topics-grid">
+            ${cardsHtml}
+        </div>
+        <div class="footer-note">
+            <i class="fas fa-info-circle"></i> برای شروع آموزش، روی هر کارت کلیک کنید.
+        </div>
+</div>
+</body>
+</html>`;
+        }
+
+        let currentHTML = "";
+
+        function generateHTML() {
+            currentHTML = generateFullHTML();
+            document.getElementById('htmlPreview').innerHTML = currentHTML.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function downloadHTML() {
+            if (!currentHTML) currentHTML = generateFullHTML();
+            const blob = new Blob([currentHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ModuleTopics.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showMessage('✅ فایل HTML با موفقیت دانلود شد');
+        }
+
+        function copyHTML() {
+            if (!currentHTML) currentHTML = generateFullHTML();
+            navigator.clipboard.writeText(currentHTML).then(() => {
+                showMessage('✅ کد HTML کپی شد');
+            });
+        }
+
+        function showMessage(msg) {
+            const div = document.createElement('div');
+            div.className = 'success-msg';
+            div.innerHTML = msg;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+
+        function addTopic() {
+            topics.push({
+                link: "#",
+                icon: "fas fa-book",
+                title: "موضوع جدید",
+                description: "توضیحات این موضوع را وارد کنید"
+            });
+            buildTopicsForm();
+            generateHTML();
+        }
+
+        // ---- قابلیت آپلود و استخراج اطلاعات از فایل HTML موجود ----
+        function parseAndFillFromHTML(htmlContent) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlContent, 'text/html');
+
+            // استخراج هدر
+            const h1 = doc.querySelector('.module-header h1');
+            const p = doc.querySelector('.module-header p');
+            const badge = doc.querySelector('.module-header .badge-sd');
+
+            if (h1) {
+                // حذف آیکون از h1 (متن بعد از آیکون)
+                let titleText = h1.innerText.trim();
+                // حذف آیکون (مثلاً "ماژول SD" بدون آیکون)
+                const iconSpan = h1.querySelector('i');
+                if (iconSpan) titleText = titleText.replace(iconSpan.innerText, '').trim();
+                document.getElementById('headerTitle').value = titleText;
+            }
+            if (p) document.getElementById('headerSubtitle').value = p.innerText.trim();
+            if (badge) {
+                let badgeText = badge.innerText.trim();
+                const iconSpan = badge.querySelector('i');
+                if (iconSpan) badgeText = badgeText.replace(iconSpan.innerText, '').trim();
+                document.getElementById('headerBadge').value = badgeText;
+            }
+
+            // استخراج موضوعات
+            const topicCards = doc.querySelectorAll('.topic-card');
+            const newTopics = [];
+            topicCards.forEach(card => {
+                const link = card.getAttribute('href') || '#';
+                const iconElem = card.querySelector('.topic-icon i');
+                const icon = iconElem ? iconElem.className : 'fas fa-book';
+                const titleElem = card.querySelector('.topic-title');
+                const title = titleElem ? titleElem.innerText.trim() : 'بدون عنوان';
+                const descElem = card.querySelector('.topic-desc');
+                const description = descElem ? descElem.innerText.trim() : '';
+                newTopics.push({ link, icon, title, description });
+            });
+
+            if (newTopics.length === 0) {
+                showMessage('⚠️ در فایل آپلود شده هیچ موضوعی یافت نشد!');
+                return false;
+            }
+
+            topics = newTopics;
+            return true;
+        }
+
+        function uploadAndEdit() {
+            const fileInput = document.getElementById('uploadFile');
+            if (!fileInput.files || fileInput.files.length === 0) {
+                showMessage('لطفاً ابتدا یک فایل HTML انتخاب کنید.');
+                return;
+            }
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const content = e.target.result;
+                const success = parseAndFillFromHTML(content);
+                if (success) {
+                    // بازسازی فرم و به‌روزرسانی پیش‌نمایش
+                    buildTopicsForm();
+                    generateHTML();
+                    showMessage('✅ فایل با موفقیت بارگذاری شد. اطلاعات در فرم قرار گرفت.');
+                } else {
+                    showMessage('❌ خطا در استخراج اطلاعات. لطفاً فایل معتبر (ساخته شده توسط همین ابزار) را آپلود کنید.');
+                }
+            };
+            reader.onerror = function () {
+                showMessage('❌ خطا در خواندن فایل.');
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        // رویدادها
+        document.getElementById('generateBtn').onclick = generateHTML;
+        document.getElementById('downloadBtn').onclick = downloadHTML;
+        document.getElementById('copyBtn').onclick = copyHTML;
+        document.getElementById('addTopicBtn').onclick = addTopic;
+        document.getElementById('uploadBtn').onclick = uploadAndEdit;
+        document.getElementById('headerTitle').addEventListener('input', generateHTML);
+        document.getElementById('headerSubtitle').addEventListener('input', generateHTML);
+        document.getElementById('headerBadge').addEventListener('input', generateHTML);
+
+        // شروع
+        buildTopicsForm();
+        generateHTML();
+    </script>
+</body>
+</html>
